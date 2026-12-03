@@ -1,13 +1,13 @@
 // ==UserScript==
 // @name        Source Report
 // @author      Sibyl
-// @version     1.28
+// @version     1.29
 // @icon        https://cdn.jsdelivr.net/gh/notsibyl/danbooru@main/danbooru.svg
 // @namespace   https://danbooru.donmai.us/forum_posts?search[creator_id]=817128&search[topic_id]=8502
 // @homepageURL https://github.com/notsibyl/danbooru
 // @downloadURL https://raw.githubusercontent.com/notsibyl/danbooru/refs/heads/main/src/source-report.user.js
 // @updateURL   https://raw.githubusercontent.com/notsibyl/danbooru/refs/heads/main/src/source-report.user.js
-// @resource    echarts.pieonly.build https://raw.githubusercontent.com/notsibyl/danbooru/refs/heads/main/lib/echarts.pieonly.min.js
+// @require     https://raw.githubusercontent.com/notsibyl/danbooru/refs/heads/main/lib/echarts.pieonly.min.js
 // @match       *://*.donmai.us/users/*
 // @match       *://*.donmai.us/profile
 // @grant       GM_getResourceText
@@ -178,8 +178,6 @@ const sourceReport = {
   chartData: null,
   chartInstance: null,
   loadEcharts() {
-    const lib = GM_getResourceText("echarts.pieonly.build");
-    new Function(lib)();
     if (!this.chartData) this.fetchButton.textContent = "Counting...";
     this.chartInstance = echarts.init(this.chart);
     window.addEventListener("resize", this.chartInstance.resize);

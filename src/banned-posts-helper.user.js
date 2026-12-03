@@ -483,7 +483,7 @@ const BannedPostsHelper = {
     const picture = Utils.createElement("picture");
     if (asset.srcset) picture.append(Utils.createElement("source", { type: asset.srcsetType, srcset: asset.srcset }));
     const title = `${tag_string} rating:${rating} score:${score}`;
-    const property = { classList: "post-preview-image", src: "/images/flash-preview.png", alt: `post #${id}`, draggable: "true" };
+    const property = { classList: "post-preview-image", src: "/images/flash-preview.png", alt: `post #${id}`, draggable: "false" };
     if (isFlash) {
       property.title = title;
     } else

@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name          More Tooltips
 // @author        Sibyl
-// @version       2.85
+// @version       2.91
 // @icon          https://cdn.jsdelivr.net/gh/notsibyl/danbooru@main/danbooru.svg
 // @namespace     https://danbooru.donmai.us/forum_posts?search[creator_id]=817128&search[topic_id]=8502
 // @homepageURL   https://github.com/notsibyl/danbooru
@@ -68,12 +68,12 @@ const TooltipHelper = {
         `.stt-content>div.artist-info{display:flex;flex-direction:column}.stt-content>div.artist-info>ul{max-height:240px;padding-right:.2rem;margin-bottom:.3rem;text-align:left}.stt-content>div.artist-info li{line-height:1.5;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.stt-bubble div.artist-info>p:last-of-type{display:inline-block;text-align:left;margin:0}.stt-content>div.artist-info>p>span:last-of-type{float:right;margin-right:.3rem;color:var(--muted-text-color)}` +
         ".stt-bubble:has(.stt-table){z-index:1}.stt-table{margin-right:.2rem}.stt-table thead tr{border-bottom:2px solid var(--table-header-border-color)}.stt-table tbody tr:not(:last-child){border-bottom:1px solid var(--table-row-border-color)}.stt-table tbody tr:hover{background:var(--table-row-hover-background)}.stt-table tr:nth-child(2n){background:var(--table-even-row-background)}.stt-table :is(td,th){line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:120px;padding-right:.5rem}.stt-table th{text-align:center;user-select:none}" +
         "table.stt-favgroup-table td,table.stt-favgroup-table th:first-child{text-align:left}" +
-        '.categorized-tag-list>h3:has(+ ul:not(:has(.tag-diff-view-removed:not(.tag-diff-view-hidden)))),.categorized-tag-list>ul:not(:has(.tag-diff-view-removed:not(.tag-diff-view-hidden))){display:none}.stt-tdv tr.tdv-added.tdv-selected,.stt-tdv tr.tdv-added:hover,.tag-diff-view-added,.tag-diff-view-removed.tag-diff-view-reversed,.tag-diff-view-unchanged.tag-diff-view-added{background-color:var(--wiki-page-versions-diff-ins-background)}.tag-diff-view-added:hover{background-color:color-mix(in srgb,var(--wiki-page-versions-diff-ins-background) 80%,#fff)}.stt-tdv tr.tdv-removed.tdv-selected,.stt-tdv tr.tdv-removed:hover,.tag-diff-view-added.tag-diff-view-reversed,.tag-diff-view-removed,.tag-diff-view-unchanged.tag-diff-view-removed{background-color:var(--wiki-page-versions-diff-del-background)}.tag-diff-view-removed:hover{background-color:color-mix(in srgb,var(--wiki-page-versions-diff-del-background) 80%,#fff)}.stt-tdv tr.tdv-first.tdv-selected,.tag-diff-view-first,.tag-diff-view-unchanged{background-color:var(--default-border-color)}.tag-diff-view-first:hover,.tag-diff-view-unchanged:hover{background-color:color-mix(in srgb,var(--default-border-color) 80%,#fff)}.tag-diff-view-dimmed{opacity:.3}.tag-diff-view.tag-diff-view-hidden{background-color:unset}.tag-diff-view-removed.tag-diff-view-hidden{display:none}.stt-tdv tbody tr:not(.tdv-elipsis){cursor:alias}.stt-tdv a.user{display:unset}.stt-tdv td:first-child{text-align:center;user-select:none}.stt-tdv td:nth-child(2){text-align:right}.stt-tdv td:last-child{text-align:left}.stt-tdv td[data-rating]{padding-left:.5rem}.stt-table.stt-tdv .tdv-selected{background:var(--table-row-hover-background)}.tdv-elipsis td{text-align:center!important;color:var(--muted-text-color);font-style:italic}.tdv-added span{color:var(--forum-topic-status-approved-color)}.tdv-removed span{color:var(--forum-topic-status-new-color)}:is(#post-info-rating.tag-diff-view,.stt-tdv) :is([data-rating=""],[data-rating="?"]){color:var(--muted-text-color)}:is(#post-info-rating.tag-diff-view,.stt-tdv) [data-rating="g"]{color:var(--meta-tag-color)}:is(#post-info-rating.tag-diff-view,.stt-tdv) [data-rating="s"]{color:var(--copyright-tag-color)}:is(#post-info-rating.tag-diff-view,.stt-tdv) [data-rating="q"]{color:var(--character-tag-color)}:is(#post-info-rating.tag-diff-view,.stt-tdv) [data-rating="e"]{color:var(--meta-tag-color)}'
+        '.categorized-tag-list>h3:has(+ul:not(:has(.tag-diff-view-removed:not(.tag-diff-view-hidden)))),.categorized-tag-list>ul:not(:has(.tag-diff-view-removed:not(.tag-diff-view-hidden))){display:none}.stt-tdv tr.tdv-added.tdv-selected,.stt-tdv tr.tdv-added:hover,.tag-diff-view-added,.tag-diff-view-removed.tag-diff-view-reversed,.tag-diff-view-unchanged.tag-diff-view-added{background-color:var(--wiki-page-versions-diff-ins-background)}.tag-diff-view-added:hover{background-color:color-mix(in srgb, var(--wiki-page-versions-diff-ins-background) 80%, #fff)}.stt-tdv tr.tdv-removed.tdv-selected,.stt-tdv tr.tdv-removed:hover,.tag-diff-view-added.tag-diff-view-reversed,.tag-diff-view-removed,.tag-diff-view-unchanged.tag-diff-view-removed{background-color:var(--wiki-page-versions-diff-del-background)}.tag-diff-view-removed:hover{background-color:color-mix(in srgb, var(--wiki-page-versions-diff-del-background) 80%, #fff)}.stt-tdv tr.tdv-first.tdv-selected,.tag-diff-view-first,.tag-diff-view-unchanged{background-color:var(--default-border-color)}.tag-diff-view-first:hover,.tag-diff-view-unchanged:hover{background-color:color-mix(in srgb, var(--default-border-color) 80%, #fff)}.tag-diff-view-dimmed{opacity:.3}.tag-diff-view.tag-diff-view-hidden{background-color:unset}.tag-diff-view-removed.tag-diff-view-hidden{display:none}.stt-tdv{& tr:not(.tdv-elipsis){cursor:alias}& tr.tdv-elipsis{cursor:pointer}& .stt-tdv a.user{display:unset}& [data-parent],& [data-rating],& .tdv-diff-col{text-align:center}& .tdv-ver-col{text-align:right}& .tdv-usr-col,& .tdv-src-col{text-align:left}& td[data-rating]{padding-left:.5rem}}.stt-table.stt-tdv .tdv-selected{background:var(--table-row-hover-background)}.tdv-elipsis td{color:var(--muted-text-color);font-style:italic;text-align:center!important}.tdv-added span{color:var(--forum-topic-status-approved-color)}.tdv-removed span{color:var(--forum-topic-status-new-color)}:is(#post-info-rating.tag-diff-view,.stt-tdv){& :is([data-rating=""],[data-rating=\?]){color:var(--muted-text-color)}& [data-rating=g]{color:var(--meta-tag-color)}& [data-rating=s]{color:var(--copyright-tag-color)}& [data-rating=q]{color:var(--character-tag-color)}& [data-rating=e]{color:var(--meta-tag-color)}}'
     );
 
-    // Simple Tooltip v1.0.13 - Forked from [tipso](https://github.com/object505/tipso)
+    // Simple Tooltip v1.0.14 - Forked from [tipso](https://github.com/object505/tipso)
     // prettier-ignore
-    ((t,e)=>{const s="stt",i={background:null,titleBackground:null,titleContent:"",width:200,offsetX:0,absoluteY:0,content:null,fetchContentUrl:null,fetchContentBuffer:0,contentElementId:null,useTitle:!1,templateEngineFunc:null,onBeforeShow:null,onShow:null,onHide:null,trigger:"hover"};let n=null,o=0;class h{constructor(n,h){this.element=n,this.$element=t(this.element),this.doc=t(document),this.win=t(e),this.settings={...i,...h,...this.$element.data("stt")},this._title=this.$element.attr("title"),this.mode="hide",this._id=++o,this._ns=`${s}_${this._id}`,this.init()}init(){const t=this.$element;t.addClass("stt-style").removeAttr("title");let e=null,s=null;"hover"===this.settings.trigger&&(t.on(`mouseover.${this._ns}`,(t=>{t.ctrlKey||t.altKey||(clearTimeout(e),clearTimeout(s),s=setTimeout((()=>this.show()),150))})).on(`mouseout.${this._ns}`,(()=>{clearTimeout(e),clearTimeout(s),e=setTimeout((()=>this.hide()),150),this.tooltip().on(`mouseenter.${this._ns}`,(()=>{this.mode="tooltipHover"})).on(`mouseleave.${this._ns}`,(()=>{this.mode="show",clearTimeout(e),e=setTimeout((()=>this.hide()),150)})).on(`contextmenu.${this._ns}`,(()=>{this.isContextMenuOpen=!0,this.win.on(`mouseover.${this._ns}`,(t=>{this.tooltip()[0].contains(t.target)||(this.isContextMenuOpen=!1,this.mode="show",this.hide())}))}))})),this.element.matches(":hover")&&this.show()),this.settings.fetchContentUrl&&(this.fetchContent=null)}tooltip(){return this.stt_bubble||(this.stt_bubble=t('<div class="stt-bubble"><div class="stt-title"></div><div class="stt-content"></div><div class="stt-arrow"></div></div>')),this.stt_bubble}async show(){n&&n!==this&&n.hide(!0),n=this;const t=this.tooltip(),e=this.win;if("function"==typeof this.settings.onBeforeShow&&this.settings.onBeforeShow(this.$element,this.element,this),t.css({"--stt-bgcolor":this.settings.background,"--stt-title-bgcolor":this.settings.titleBackground,width:this.settings.width||200}),this.mode="show",t.find(".stt-content").html(await this.content()),t.find(".stt-title").html(this.titleContent()),l(this),e.on(`resize.${this._ns}`,(()=>l(this))),clearTimeout(this.timeout),"hide"===this.mode)return this.hide(!0);this.timeout=setTimeout((()=>{t.appendTo("body").stop(!0,!0).fadeIn(200,(()=>{"function"==typeof this.settings.onShow&&this.settings.onShow(this.$element,this.element,this)})),"manual"===this.settings.trigger&&setTimeout((()=>{e.on(`click.${this._ns}`,(e=>{t[0].contains(e.target)||this.$element[0].contains(e.target)||this.hide(!0)}))}),0)}),200)}hide(t=!1){const e=this.tooltip(),s=t?0:50;clearTimeout(this.timeout),this.timeout=setTimeout((()=>{"tooltipHover"===this.mode||this.isContextMenuOpen||e.stop(!0,!0).fadeOut(200,(()=>{e.remove(),"function"==typeof this.settings.onHide&&"show"===this.mode&&this.settings.onHide(this.$element,this.element,this),this.mode="hide",this.win.off(`.${this._ns}`),n===this&&(n=null)}))}),s)}close(){this.hide(!0)}destroy(){this.$element.off(`.${this._ns}`).removeData(s).removeClass("stt-style").attr("title",this._title),this.win.off(`.${this._ns}`)}titleContent(){return this.settings.titleContent||this.$element.data("stt-title")}async content(){let e;return this.settings.fetchContentUrl?this._fetchContent?e=this._fetchContent:(e=await(await fetch(this.settings.fetchContentUrl)).text(),this.settings.fetchContentBuffer>0?(this._fetchContent=e,setTimeout((()=>{this._fetchContent=null}),this.settings.fetchContentBuffer)):this._fetchContent=null):e=this.settings.contentElementId?t(`#${this.settings.contentElementId}`).text():this.settings.content?this.settings.content:this.settings.useTitle?this._title:this.$element.data("stt"),this.settings.templateEngineFunc&&(e=this.settings.templateEngineFunc(e,this)),e}update(t,e){if(!e)return this.settings[t];this.settings[t]=e}}function l(e){const s=e.tooltip(),i=e.$element,n=t(window);let{width:o,height:h}=function(t){const e=t.clone().css("visibility","hidden").appendTo("body"),s=e.outerHeight(),i=e.outerWidth();return e.remove(),{width:i,height:s}}(s),l=i.offset().left+i.outerWidth()/2-o/2+e.settings.offsetX,r=i.offset().top-h-10-e.settings.absoluteY;const c=e.titleContent()?"var(--stt-title-bgcolor)":"var(--stt-bgcolor)";if(s.find(".stt-arrow").css({marginLeft:-7,marginTop:""}),r<n.scrollTop()?(r=i.offset().top+i.outerHeight()+10+e.settings.absoluteY,s.css({"--stt-arrow-color":c}).removeClass("top bottom").addClass("bottom")):s.css({"--stt-arrow-color":"var(--stt-bgcolor)"}).removeClass("top bottom").addClass("top"),l<n.scrollLeft()&&(s.find(".stt-arrow").css({marginLeft:l-7}),l=10),l+o>n.innerWidth()){const t=n.innerWidth()-(l+o);s.find(".stt-arrow").css({marginLeft:-t-7,marginTop:""}),l+=t-10}s.css({left:l,top:r})}t.fn[s]=function(e){if("object"==typeof e||void 0===e)return this.each((function(){t.data(this,`plugin_${s}`)||t.data(this,`plugin_${s}`,new h(this,e))}));if("string"==typeof e&&"_"!==e[0]&&"init"!==e){let i;return this.each((function(){const n=t.data(this,`plugin_${s}`);n instanceof h&&"function"==typeof n[e]&&(i=n[e].apply(n,Array.prototype.slice.call(arguments,1))),"destroy"===e&&t.data(this,`plugin_${s}`,null)})),void 0!==i?i:this}}})(jQuery,"undefined"!=typeof unsafeWindow&&unsafeWindow&&unsafeWindow!==window?unsafeWindow:window)
+    ((t,e)=>{const s="stt",i={background:null,titleBackground:null,titleContent:"",width:200,offsetX:0,absoluteY:0,content:null,fetchContentUrl:null,fetchContentBuffer:0,contentElementId:null,useTitle:!1,templateEngineFunc:null,onBeforeShow:null,onShow:null,onHide:null,trigger:"hover"};let n=null,o=0;class h{constructor(n,h){this.element=n,this.$element=t(this.element),this.doc=t(document),this.win=t(e),this.settings={...i,...h,...this.$element.data("stt")},this._title=this.$element.attr("title"),this.mode="hide",this._id=++o,this._ns=`${s}_${this._id}`,this.init()}init(){const t=this.$element;t.addClass("stt-style").removeAttr("title");let e=null,s=null;"hover"===this.settings.trigger&&(t.on(`mouseenter.${this._ns}`,(t=>{t.ctrlKey||t.altKey||(clearTimeout(e),clearTimeout(s),s=setTimeout((()=>this.show()),150))})).on(`mouseleave.${this._ns}`,(()=>{clearTimeout(e),clearTimeout(s),e=setTimeout((()=>this.hide()),150),this.tooltip().on(`mouseenter.${this._ns}`,(()=>{this.mode="tooltipHover"})).on(`mouseleave.${this._ns}`,(()=>{this.mode="show",clearTimeout(e),e=setTimeout((()=>this.hide()),150)})).on(`contextmenu.${this._ns}`,(()=>{this.isContextMenuOpen=!0,this.win.on(`mouseenter.${this._ns}`,(t=>{this.tooltip()[0].contains(t.target)||(this.isContextMenuOpen=!1,this.mode="show",this.hide())}))}))})),this.element.matches(":hover")&&this.show()),this.settings.fetchContentUrl&&(this.fetchContent=null)}tooltip(){return this.stt_bubble||(this.stt_bubble=t('<div class="stt-bubble"><div class="stt-title"></div><div class="stt-content"></div><div class="stt-arrow"></div></div>')),this.stt_bubble}async show(){n&&n!==this&&n.hide(!0),n=this;const t=this.tooltip(),e=this.win;if("function"==typeof this.settings.onBeforeShow&&this.settings.onBeforeShow(this.$element,this.element,this),t.css({"--stt-bgcolor":this.settings.background,"--stt-title-bgcolor":this.settings.titleBackground,width:this.settings.width||200}),this.mode="show",t.find(".stt-content").html(await this.content()),t.find(".stt-title").html(this.titleContent()),l(this),e.on(`resize.${this._ns}`,(()=>l(this))),clearTimeout(this.timeout),"hide"===this.mode)return this.hide(!0);this.timeout=setTimeout((()=>{t.appendTo("body").stop(!0,!0).fadeIn(200,(()=>{"function"==typeof this.settings.onShow&&this.settings.onShow(this.$element,this.element,this)})),"manual"===this.settings.trigger&&setTimeout((()=>{e.on(`click.${this._ns}`,(e=>{t[0].contains(e.target)||this.$element[0].contains(e.target)||this.hide(!0)}))}),0)}),200)}hide(t=!1){const e=this.tooltip(),s=t?0:50;clearTimeout(this.timeout),this.timeout=setTimeout((()=>{"tooltipHover"===this.mode||this.isContextMenuOpen||e.stop(!0,!0).fadeOut(200,(()=>{e.remove(),"function"==typeof this.settings.onHide&&"show"===this.mode&&this.settings.onHide(this.$element,this.element,this),this.mode="hide",this.win.off(`.${this._ns}`),n===this&&(n=null)}))}),s)}close(){this.hide(!0)}destroy(){this.$element.off(`.${this._ns}`).removeData(s).removeClass("stt-style").attr("title",this._title),this.win.off(`.${this._ns}`)}titleContent(){return this.settings.titleContent||this.$element.data("stt-title")}async content(){let e;return this.settings.fetchContentUrl?this._fetchContent?e=this._fetchContent:(e=await(await fetch(this.settings.fetchContentUrl)).text(),this.settings.fetchContentBuffer>0?(this._fetchContent=e,setTimeout((()=>{this._fetchContent=null}),this.settings.fetchContentBuffer)):this._fetchContent=null):e=this.settings.contentElementId?t(`#${this.settings.contentElementId}`).text():this.settings.content?this.settings.content:this.settings.useTitle?this._title:this.$element.data("stt"),this.settings.templateEngineFunc&&(e=this.settings.templateEngineFunc(e,this)),e}update(t,e){if(!e)return this.settings[t];this.settings[t]=e}}function l(e){const s=e.tooltip(),i=e.$element,n=t(window);let{width:o,height:h}=function(t){const e=t.clone().css("visibility","hidden").appendTo("body"),s=e.outerHeight(),i=e.outerWidth();return e.remove(),{width:i,height:s}}(s),l=i.offset().left+i.outerWidth()/2-o/2+e.settings.offsetX,r=i.offset().top-h-10-e.settings.absoluteY;const c=e.titleContent()?"var(--stt-title-bgcolor)":"var(--stt-bgcolor)";if(s.find(".stt-arrow").css({marginLeft:-7,marginTop:""}),r<n.scrollTop()?(r=i.offset().top+i.outerHeight()+10+e.settings.absoluteY,s.css({"--stt-arrow-color":c}).removeClass("top bottom").addClass("bottom")):s.css({"--stt-arrow-color":"var(--stt-bgcolor)"}).removeClass("top bottom").addClass("top"),l<n.scrollLeft()&&(s.find(".stt-arrow").css({marginLeft:l-7}),l=10),l+o>n.innerWidth()){const t=n.innerWidth()-(l+o);s.find(".stt-arrow").css({marginLeft:-t-7,marginTop:""}),l+=t-10}s.css({left:l,top:r})}t.fn[s]=function(e){if("object"==typeof e||void 0===e)return this.each((function(){t.data(this,`plugin_${s}`)||t.data(this,`plugin_${s}`,new h(this,e))}));if("string"==typeof e&&"_"!==e[0]&&"init"!==e){let i;return this.each((function(){const n=t.data(this,`plugin_${s}`);n instanceof h&&"function"==typeof n[e]&&(i=n[e].apply(n,Array.prototype.slice.call(arguments,1))),"destroy"===e&&t.data(this,`plugin_${s}`,null)})),void 0!==i?i:this}}})(jQuery,"undefined"!=typeof unsafeWindow&&unsafeWindow&&unsafeWindow!==window?unsafeWindow:window)
 
     this.bindTooltipsToElements();
     this.hookDtextPreview();
@@ -323,8 +323,8 @@ const TagListManager = {
         })
       );
     const span = Utils.createElement("span");
-    const tag = Utils.createElement("a", { href: `/posts?tags=${name}`, textContent: name.replace(/_/g, " ") });
-    const count = Utils.createElement("span", { classList: "post-count", title: "${post_count}", textContent: Booru.numerToHumanCount(post_count) });
+    const tag = Utils.createElement("a", { classList: "search-tag", href: `/posts?tags=${name}`, textContent: name.replace(/_/g, " ") });
+    const count = Utils.createElement("span", { classList: "post-count", title: `${post_count}`, textContent: Booru.numerToHumanCount(post_count) });
     span.append(tag, " ", count);
     li.append(span);
     return li;
@@ -378,7 +378,7 @@ const TagListManager = {
       if (!categorizedTagMap[category]) {
         categorizedTagMap[category] = {};
       }
-      if (category > 1 && ais.length) {
+      if (category > 1 && ais?.length) {
         const lines = getAllNestedTagLines(tag, ais, tag);
         if (lines.length) {
           lines.forEach(line => {
@@ -434,38 +434,21 @@ const TagDiffView = (() => {
   TDV.initialize = async function () {
     this.postId = document.body?.dataset.postId || document.head.querySelector("meta[name='post-id']").getAttribute("content");
     this.tagList = document.querySelector("section#tag-list>div.categorized-tag-list");
-    this.rating = document.getElementById("post-info-rating");
     // Add version element
     await this.fetchVersionData();
     if (this.VERSION_COUNT > 1) {
       this.classifyVersionData();
       this.applyDiff();
+      this.insertTagElements();
       this.showDiff();
-      this.showRatingMark();
       this.showVersionCount();
       this.loadTooltip();
       this.mode = 1;
-      this.rating.addEventListener("click", async e => {
-        const el = e.target;
-        el.classList.contains("tag-diff-view") && (await $(el).stt("show"));
-      });
       this.tagList.addEventListener("click", async e => {
         let el = e.target;
         if (el.tagName !== "LI" && el.parentElement.tagName === "LI") el = el.parentElement;
         if (!this.locked && el.classList.contains("tag-diff-view") && !el.classList.contains("tag-diff-view-hidden")) await $(el).stt("show");
       });
-    }
-  };
-
-  TDV.showRatingMark = function () {
-    if (this.RATING_HISTORY.length > 1 && !this.ratingMark) {
-      this.rating.classList.add("tag-diff-view");
-      this.ratingMark = Utils.createElement("span", {
-        style: { pointerEvents: "none" },
-        dataset: { rating: "" },
-        textContent: "»"
-      });
-      this.rating.append(" ", this.ratingMark);
     }
   };
 
@@ -519,12 +502,9 @@ const TagDiffView = (() => {
         await this.fetchVersionData(null, this.VERSION_CACHE[19].id);
         this.classifyVersionData();
         this.applyDiff();
-        this.showRatingMark();
       }
       await this.fillTagCache();
-      TagListManager.insertTagElements(this.tagList, this.TAG_CACHE, false, [...this.TAG_REMOVED], li =>
-        li.classList.add("tag-diff-view", "tag-diff-view-removed", "tag-diff-view-hidden")
-      );
+      this.insertTagElements(true);
       this.completed = true;
     } catch (e) {
       console.warn(e);
@@ -534,7 +514,7 @@ const TagDiffView = (() => {
   TDV.fetchVersionData = async function (lastVersion, lastVersionId) {
     // ⚠ For older posts, the version number may not increase monotonically with the version ID.
     let url =
-      "/post_versions.json?type=current&only=id,added_tags,removed_tags,version,updated_at,rating,rating_changed,updater[id,name,level_string,is_banned]&search[post_id]=" +
+      "/post_versions.json?type=current&only=id,added_tags,removed_tags,version,updated_at,rating,rating_changed,parent_id,parent_changed,source,source_changed,updater[id,name,level_string,is_banned]&search[post_id]=" +
       TDV.postId;
     if (lastVersionId) {
       url += "&limit=200&page=b" + lastVersionId;
@@ -570,15 +550,52 @@ const TagDiffView = (() => {
     });
   };
 
-  TDV.fillTagCache = async function () {
-    const tags = new Set();
-    for (let { removed_tags } of this.VERSION_CACHE) {
-      for (let tag of removed_tags) {
-        if (tag in this.TAG_CACHE) return;
-        tags.add(tag);
-      }
+  TDV.isSpecialMetatag = tag => {
+    const [meta, ...rest] = tag.split(":");
+    switch (meta) {
+      case "rating":
+        if (rest.length === 1 && ["", "g", "s", "q", "e"].indexOf(rest[0]) > -1) return true;
+        else return false;
+      case "parent":
+        if (rest.length === 1 && /^\d*$/.test(rest[0])) return true;
+        else return false;
+      case "source":
+        return true;
+      default:
+        return false;
     }
-    if (tags.size) await TagListManager.fetchTagData(tags, this.TAG_CACHE);
+  };
+
+  TDV.buildSearchString = (metatag, value) => {
+    if (!value) return `${metatag}:none`;
+    if (metatag === "source") {
+      if (/^https?:\/\/.+/.test(value)) return `source:${value}`;
+      else return `source:${value.replace(/\s/g, "\\$&")}`;
+    }
+    return `${metatag}:${value}`;
+  };
+
+  TDV.parsingSpecialMetatag = function () {
+    const result = { tags: [], status: {}, wiki: {}, search: {}, fakeTagCache: {} };
+    ["parent", "rating", "source"].forEach(meta => {
+      const history = this[`${meta.toUpperCase()}_HISTORY`];
+      if (history.length > 1) {
+        const latest = history[0][meta];
+        const first = history[history.length - 1][meta];
+        if (latest === first) result.status[meta] = 0;
+        else result.status[meta] = 1;
+        result.wiki[meta] = meta === "parent" ? "help:post_relationships" : meta === "rating" ? "howto:rate" : "help:image_source";
+        result.search[meta] = this.buildSearchString(meta, latest);
+        result.tags.push(meta);
+        result.fakeTagCache[meta] = {
+          name: meta,
+          post_count: 0,
+          category: 5,
+          is_deprecated: false
+        };
+      }
+    });
+    return result;
   };
 
   TDV.classifyVersionData = function () {
@@ -586,45 +603,66 @@ const TagDiffView = (() => {
     this.TAG_ADDED = new Set();
     this.TAG_UNCHANGED = new Set();
     this.TAG_REMOVED = new Set();
+    this.PARENT_HISTORY = [];
     this.RATING_HISTORY = [];
+    this.SOURCE_HISTORY = [];
     // post #1 version 1 updater: null
     const orderedVersionCache = [...this.VERSION_CACHE].sort((a, b) => b.version - a.version);
-    for (let { added_tags, removed_tags, id, version, updater, updated_at, rating, rating_changed } of orderedVersionCache) {
+    for (let { added_tags, removed_tags, id, version, updater, updated_at, rating, rating_changed, parent_id, parent_changed, source, source_changed } of orderedVersionCache) {
       if (!updater) updater = { id: 0, name: "?", level_string: "Member", is_banned: false };
       const _detail = { id, version, updater, updated_at };
       for (let tag of added_tags) {
+        if (this.isSpecialMetatag(tag)) continue;
         if (version === 1) {
           if (this.TAG_HISTORY[tag]) {
-            this.TAG_HISTORY[tag].details.push({ status: 0, ..._detail });
-            this.TAG_HISTORY[tag].versions.set(version, 0);
-            this.TAG_HISTORY[tag].details[0].status === 1 && this.TAG_UNCHANGED.add(tag);
+            this.TAG_HISTORY[tag].push({ status: 0, ..._detail });
+            this.TAG_HISTORY[tag][0].status === 1 && this.TAG_UNCHANGED.add(tag);
           }
         } else {
           const detail = { status: 1, ..._detail };
-          if (this.TAG_HISTORY[tag]) {
-            this.TAG_HISTORY[tag].details.push(detail);
-            this.TAG_HISTORY[tag].versions.set(version, 1);
-          } else {
-            this.TAG_HISTORY[tag] = { details: [detail] };
-            this.TAG_HISTORY[tag].versions = new Map([[version, 1]]);
+          if (this.TAG_HISTORY[tag]) this.TAG_HISTORY[tag].push(detail);
+          else {
+            this.TAG_HISTORY[tag] = [detail];
             this.TAG_ADDED.add(tag);
           }
         }
       }
       this.TAG_ADDED = this.TAG_ADDED.difference(this.TAG_UNCHANGED);
       for (let tag of removed_tags) {
+        if (this.isSpecialMetatag(tag)) continue;
         const detail = { status: -1, ..._detail };
-        if (this.TAG_HISTORY[tag]) {
-          this.TAG_HISTORY[tag].details.push(detail);
-          this.TAG_HISTORY[tag].versions.set(version, -1);
-        } else {
-          this.TAG_HISTORY[tag] = { details: [detail] };
-          this.TAG_HISTORY[tag].versions = new Map([[version, -1]]);
+        if (this.TAG_HISTORY[tag]) this.TAG_HISTORY[tag].push(detail);
+        else {
+          this.TAG_HISTORY[tag] = [detail];
           this.TAG_REMOVED.add(tag);
         }
       }
-      if (rating_changed) this.RATING_HISTORY.push({ rating, ..._detail });
+      if (parent_changed || version === 1) this.PARENT_HISTORY.push({ parent: parent_id, ..._detail });
+      if (rating_changed || version === 1) this.RATING_HISTORY.push({ rating, ..._detail });
+      if (source_changed || version === 1) this.SOURCE_HISTORY.push({ source, ..._detail });
     }
+  };
+
+  TDV.insertTagElements = function (insertRemovedTags = false) {
+    const { status, tags, wiki, search, fakeTagCache } = this.parsingSpecialMetatag();
+    const insertedTags = insertRemovedTags ? [...tags, ...this.TAG_REMOVED] : tags;
+    TagListManager.insertTagElements(this.tagList, { ...fakeTagCache, ...this.TAG_CACHE }, false, insertedTags, li => {
+      li.classList.add("tag-diff-view", "tag-diff-view-hidden");
+      const tagName = li.dataset.tagName;
+      if (tagName in status) {
+        li.classList.add(status[tagName] === 1 ? "tag-diff-view-added" : "tag-diff-view-unchanged");
+        li.querySelector(".wiki-link").href = `/wiki_pages/${wiki[tagName]}`;
+        const a = li.querySelector(".search-tag");
+        const searchTag = search[tagName];
+        a.textContent = searchTag.length > 24 ? searchTag.slice(0, 24) + "..." : searchTag;
+        a.href = `/posts?tags=${searchTag}`;
+        li.querySelector(".post-count").hidden = true;
+      } else li.classList.add("tag-diff-view-removed");
+    });
+  };
+
+  TDV.fillTagCache = async function () {
+    if (this.TAG_REMOVED.size) await TagListManager.fetchTagData(this.TAG_REMOVED, this.TAG_CACHE);
   };
 
   TDV.applyDiff = function () {
@@ -644,6 +682,28 @@ const TagDiffView = (() => {
 
   TDV.hideDiff = function () {
     this.tagList.querySelectorAll(".tag-diff-view").forEach(li => li.classList.add("tag-diff-view-hidden"));
+  };
+
+  TDV.buildTooltipContentRow = function ({ version, updater, updated_at, id }, customCell, insertToEnd, history, currentHistoryIndex, rowClassName) {
+    rowClassName = rowClassName ? ` class="${rowClassName}"` : "";
+    const versionCell = `<td class="tdv-ver-col"><span title="${updated_at}">${version} <a href="/post_versions?search[id]=${id}" target="_blank">»</a></span></td>`;
+    const { id: uid, name, level_string, is_banned } = updater;
+    const userCell =
+      uid === 0
+        ? '<td class="tdv-usr-col"><i>Anonymous</i></td>'
+        : `<td class="tdv-usr-col"><a class="user user-${level_string.toLowerCase() + (is_banned ? " user-banned" : "")}"  data-user-id="${uid}" data-user-name="${name}" href="/users/${uid}" target="_blank">${name.replaceAll("_", " ")}</a></td>`;
+    let row = `<tr data-version="${version}"${rowClassName}>`;
+    if (insertToEnd) {
+      row += versionCell + userCell + customCell;
+    } else row += customCell + versionCell + userCell;
+    row += "</tr>";
+    if (!this.completed && this.VERSION_COUNT > 21) {
+      const count = history.length;
+      if ((currentHistoryIndex === count - 1 && version !== 1) || (currentHistoryIndex === count - 2 && history[count - 1].version == 1)) {
+        row += '<tr class ="tdv-elipsis"><td colspan="3">More...</td></tr>';
+      }
+    }
+    return row;
   };
 
   TDV.highlightByVersion = async function (tBody, currentRow, tooltipInstance) {
@@ -670,36 +730,52 @@ const TagDiffView = (() => {
     currentVersion = Number(currentVersion);
     this.tagList.querySelectorAll("li.tag-diff-view").forEach(li => {
       const tag = li.dataset.tagName;
-      const { versions, details } = this.TAG_HISTORY[tag];
-      if (versions.has(currentVersion)) {
-        li.classList.remove("tag-diff-view-dimmed");
-        const status = versions.get(currentVersion);
-        if (status === 0) li.classList.add("tag-diff-view-first");
-        else if (li.classList.contains("tag-diff-view-unchanged")) li.classList.add(status === 1 ? "tag-diff-view-added" : "tag-diff-view-removed");
-        else if (details[0].status === -status) li.classList.add("tag-diff-view-reversed");
+      if (tag === "parent" || tag === "rating" || tag === "source") {
+        const history = this[`${tag.toUpperCase()}_HISTORY`];
+        const record = history.find(o => o.version === currentVersion);
+        if (record) {
+          li.classList.remove("tag-diff-view-dimmed");
+          if (currentVersion === 1) li.classList.add("tag-diff-view-first");
+          else if (li.classList.contains("tag-diff-view-unchanged")) li.classList.add("tag-diff-view-added");
+          const a = li.querySelector(".search-tag");
+          const searchTag = this.buildSearchString(tag, record[tag]);
+          a.textContent = searchTag.length > 24 ? searchTag.slice(0, 24) + "..." : searchTag;
+          a.href = "/posts?tags=" + searchTag;
+        } else {
+          li.classList.add("tag-diff-view-dimmed");
+          li.classList.remove("tag-diff-view-reversed", "tag-diff-view-first");
+        }
       } else {
-        li.classList.add("tag-diff-view-dimmed");
-        li.classList.remove("tag-diff-view-reversed", "tag-diff-view-first");
+        const history = this.TAG_HISTORY[tag];
+        const record = history.find(o => o.version === currentVersion);
+        if (record) {
+          li.classList.remove("tag-diff-view-dimmed");
+          const status = record.status;
+          if (currentVersion === 1) li.classList.add("tag-diff-view-first");
+          else if (li.classList.contains("tag-diff-view-unchanged")) li.classList.add(status === 1 ? "tag-diff-view-added" : "tag-diff-view-removed");
+          else if (history[0].status === -status) li.classList.add("tag-diff-view-reversed");
+        } else {
+          li.classList.add("tag-diff-view-dimmed");
+          li.classList.remove("tag-diff-view-reversed", "tag-diff-view-first");
+        }
       }
     });
-    let rating = this.RATING_HISTORY.find(v => v.version === currentVersion)?.rating;
-    if (rating !== undefined) {
-      rating = rating || "?";
-      this.ratingMark.dataset.rating = rating;
-      this.ratingMark.textContent = rating.toUpperCase();
-    }
   };
 
   TDV.resetHighlightedVersion = function (tBody, version) {
     tBody.querySelector(`tr[data-version="${version}"]`)?.classList.remove("tdv-selected");
     this.tagList.querySelectorAll("li.tag-diff-view").forEach(li => {
+      const tag = li.dataset.tagName;
+      if (tag === "parent" || tag === "rating" || tag === "source") {
+        const a = li.querySelector(".search-tag");
+        const record = this[`${tag.toUpperCase()}_HISTORY`][0];
+        const searchTag = this.buildSearchString(tag, record[tag]);
+        a.textContent = searchTag.length > 24 ? searchTag.slice(0, 24) + "..." : searchTag;
+        a.href = "/posts?tags=" + searchTag;
+      }
       li.classList.remove("tag-diff-view-dimmed", "tag-diff-view-reversed", "tag-diff-view-first");
       if (li.classList.contains("tag-diff-view-unchanged")) li.classList.remove("tag-diff-view-added", "tag-diff-view-removed");
     });
-    if (this.ratingMark) {
-      this.ratingMark.dataset.rating = "";
-      this.ratingMark.textContent = "»";
-    }
   };
 
   TDV.loadTooltip = function () {
@@ -716,26 +792,46 @@ const TagDiffView = (() => {
           "scrollbar-width": "thin"
         });
         const tag = instance.element.dataset.tagName;
-        const { details } = this.TAG_HISTORY[tag] || {};
-        if (!details)
-          return '<p class="m-0 py-1 text-sm" style="text-align:center;width:180px"><i>No record: the implication may have been created after its subtag was removed.</i></p>';
-        let html = '<table class="text-xs stt-table stt-tdv"><thead><tr><th></th><th>Ver</th><th>Updater</th></tr></thead><tbody>';
-        const count = details.length;
-        details.forEach(({ id, status, version, updater: { id: uid, name: un, level_string, is_banned }, updated_at }, i) => {
-          if (status === 0) {
-            html += `<tr data-version="1" class="tdv-first"><td><span> </span></td><td><span title="${updated_at}">1 <a href="/post_versions?search[id]=${id}" target="_blank">»</a></span></td>`;
-          } else {
-            const className = status === 1 ? "tdv-added" : "tdv-removed";
-            html += `<tr data-version="${version}" class="${className}"><td><span>${status === 1 ? "+" : "-"}</span></td><td><span title="${updated_at}">${version} <a href="/post_versions?search[id]=${id}" target="_blank">»</a></span></td>`;
+        let html = '<table class="text-xs stt-table stt-tdv"><thead>';
+        switch (tag) {
+          case "parent":
+            html += "<tr><th>Ver</th><th>Updater</th><th>Parent</th></tr></thead><tbody>";
+            this.PARENT_HISTORY.forEach(({ parent, ...versionInfo }, i) => {
+              const parentCell = parent
+                ? `<td data-parent="${parent}"><a class="dtext-post-id-link" href="/posts/${parent}" target="_blank">${parent}</a></td>`
+                : '<td data-parent=""><i>None</i></td>';
+              html += this.buildTooltipContentRow(versionInfo, parentCell, true, this.PARENT_HISTORY, i);
+            });
+            break;
+          case "rating":
+            html += "<tr><th></th><th>Ver</th><th>Updater</th></tr></thead><tbody>";
+            this.RATING_HISTORY.forEach(({ rating, ...versionInfo }, i) => {
+              // https://github.com/danbooru/danbooru/issues/1439
+              rating = rating || "?";
+              const ratingCell = `<td data-rating="${rating}"><span>${rating.toUpperCase()}</span></td>`;
+              html += this.buildTooltipContentRow(versionInfo, ratingCell, false, this.RATING_HISTORY, i);
+            });
+            break;
+          case "source":
+            html += "<tr><th>Ver</th><th>Updater</th><th>Source</th></tr></thead><tbody>";
+            this.SOURCE_HISTORY.forEach(({ source, ...versionInfo }, i) => {
+              let sourceCell = `<td>${source || ""}</td>`;
+              if (/^https?:\/\/.+/.test(source)) sourceCell = `<td class="tdv-src-col"><a href="${source}" title="${source}" target="_blank">${source}</a></td>`;
+              html += this.buildTooltipContentRow(versionInfo, sourceCell, true, this.SOURCE_HISTORY, i);
+            });
+            break;
+          default: {
+            const tagHistory = this.TAG_HISTORY[tag];
+            if (!tagHistory)
+              return '<p class="m-0 py-1 text-sm" style="text-align:center;width:180px"><i>No record: the implication may have been created after its subtag was removed.</i></p>';
+            html += "<tr><th></th><th>Ver</th><th>Updater</th></tr></thead><tbody>";
+            tagHistory.forEach(({ status, ...versionInfo }, i) => {
+              const cellContent = `<td class="tdv-diff-col"><span>${status === 0 ? " " : status === 1 ? "+" : "-"}</span></td>`;
+              const className = status === 0 ? "tdv-first" : status === 1 ? "tdv-added" : "tdv-removed";
+              html += this.buildTooltipContentRow(versionInfo, cellContent, false, tagHistory, i, className);
+            });
           }
-          if (uid === 0) html += `<td><i>Anonymous</i></td></tr>`;
-          else {
-            html += `<td><a class="user user-${level_string.toLowerCase() + (is_banned ? " user-banned" : "")}"  data-user-id="${uid}" data-user-name="${un}" href="/users/${uid}" target="_blank">${un.replaceAll("_", " ")}</a></td></tr>`;
-          }
-          if (!this.completed && this.VERSION_COUNT > 21 && ((i === count - 1 && version !== 1) || (i === count - 2 && details[i + 1].version === 1))) {
-            html += `<tr class ="tdv-elipsis"><td colspan="3">More...</td></tr>`;
-          }
-        });
+        }
         html += "</tbody></table>";
         return html;
       },
@@ -762,59 +858,6 @@ const TagDiffView = (() => {
           if (element === instance.element) instance.tooltip().find(`tr[data-version=${version}]`).trigger("click");
           this.lastClicked = null;
         }
-      },
-      onHide: (_, __, instance) => {
-        const tBody = instance.tooltip().find(".stt-tdv>tbody")[0];
-        tBody && this.resetHighlightedVersion(tBody, tBody.dataset.lastSelected);
-      }
-    });
-    $("#post-info-rating.tag-diff-view:not(.stt-style)").stt({
-      width: "auto",
-      offsetX: -20,
-      absoluteY: -5,
-      trigger: "manual",
-      templateEngineFunc: (_, instance) => {
-        instance.tooltip().find(".stt-content").css({
-          overflow: "hidden auto",
-          "max-height": "240px",
-          "overscroll-behavior-x": "contain",
-          "scrollbar-width": "thin"
-        });
-        let html = '<table class="text-xs stt-table stt-tdv"><thead><tr><th></th><th>Ver</th><th>Updater</th></tr></thead><tbody>';
-        const count = this.RATING_HISTORY.length;
-        this.RATING_HISTORY.forEach(({ id, rating, version, updater: { id: uid, name: un, level_string, is_banned }, updated_at }, i) => {
-          // https://github.com/danbooru/danbooru/issues/1439
-          rating = rating || "?";
-          html += `<tr data-version="${version}"><td data-rating="${rating}"><span>${rating.toUpperCase()}</span></td><td title="${updated_at}"><a href="/post_versions?search[id]=${id}" target="_blank">${version}</a></td>`;
-          if (uid === 0) html += `<td><i>Anonymous</i></td></tr>`;
-          else {
-            html += `<td><a class="user user-${level_string.toLowerCase() + (is_banned ? " user-banned" : "")}"  data-user-id="${uid}" data-user-name="${un}" href="/users/${uid}" target="_blank">${un.replaceAll("_", " ")}</a></td></tr>`;
-          }
-          if (!this.completed && this.VERSION_COUNT > 21 && ((i === count - 1 && version !== 1) || (i === count - 2 && this.RATING_HISTORY[i + 1].version === 1))) {
-            html += `<tr class ="tdv-elipsis"><td colspan="3">More...</td></tr>`;
-          }
-        });
-        html += "</tbody></table>";
-        return html;
-      },
-      onShow: (_, __, instance) => {
-        instance
-          .tooltip()
-          .find(".stt-tdv>tbody")
-          .on("click", async e => {
-            const el = e.target;
-            const tBody = e.currentTarget;
-            if (el.tagName === "A") return;
-            const tr = el.closest("tr");
-            if (tr.classList.contains("tdv-elipsis")) {
-              instance.close();
-              await this.loadDetails();
-              instance.$element.stt("show");
-              instance.element.scrollIntoView({ behavior: "smooth", block: "center" });
-              return;
-            }
-            this.highlightByVersion(tBody, tr, instance);
-          });
       },
       onHide: (_, __, instance) => {
         const tBody = instance.tooltip().find(".stt-tdv>tbody")[0];

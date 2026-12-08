@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Tag Diff View
 // @author       Sibyl
-// @version      0.91
+// @version      0.92
 // @icon         https://cdn.jsdelivr.net/gh/notsibyl/danbooru@main/danbooru.svg
 // @namespace    https://danbooru.donmai.us/forum_posts?search[creator_id]=817128&search[topic_id]=8502
 // @homepageURL  https://github.com/notsibyl/danbooru
@@ -11,6 +11,12 @@
 // @grant        none
 // @run-at       document-end
 // ==/UserScript==
+
+const TDV_SHOW_MORE_CHANGES = {
+  parent: true,
+  rating: true,
+  source: true
+};
 
 /* globals $ Danbooru */
 
@@ -223,8 +229,8 @@ TDV.VERSION_COUNT = 0;
 
 TDV.applyStyle = () => {
   Utils.addStyle(
-    ".stt-bubble:has(.stt-table){z-index:1}.stt-table{margin-right:.2rem}.stt-table thead tr{border-bottom:2px solid var(--table-header-border-color)}.stt-table tbody tr:not(:last-child){border-bottom:1px solid var(--table-row-border-color)}.stt-table tbody tr:hover{background:var(--table-row-hover-background)}.stt-table tr:nth-child(2n){background:var(--table-even-row-background)}.stt-table :is(td,th){line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:120px;padding-right:.5rem}.stt-table th{text-align:center;user-select:none}" +
-      '.categorized-tag-list>h3:has(+ul:not(:has(.tag-diff-view-removed:not(.tag-diff-view-hidden)))),.categorized-tag-list>ul:not(:has(.tag-diff-view-removed:not(.tag-diff-view-hidden))){display:none}.stt-tdv tr.tdv-added.tdv-selected,.stt-tdv tr.tdv-added:hover,.tag-diff-view-added,.tag-diff-view-removed.tag-diff-view-reversed,.tag-diff-view-unchanged.tag-diff-view-added{background-color:var(--wiki-page-versions-diff-ins-background)}.tag-diff-view-added:hover{background-color:color-mix(in srgb, var(--wiki-page-versions-diff-ins-background) 80%, #fff)}.stt-tdv tr.tdv-removed.tdv-selected,.stt-tdv tr.tdv-removed:hover,.tag-diff-view-added.tag-diff-view-reversed,.tag-diff-view-removed,.tag-diff-view-unchanged.tag-diff-view-removed{background-color:var(--wiki-page-versions-diff-del-background)}.tag-diff-view-removed:hover{background-color:color-mix(in srgb, var(--wiki-page-versions-diff-del-background) 80%, #fff)}.stt-tdv tr.tdv-first.tdv-selected,.tag-diff-view-first,.tag-diff-view-unchanged{background-color:var(--default-border-color)}.tag-diff-view-first:hover,.tag-diff-view-unchanged:hover{background-color:color-mix(in srgb, var(--default-border-color) 80%, #fff)}.tag-diff-view-dimmed{opacity:.3}.tag-diff-view.tag-diff-view-hidden{background-color:unset}.tag-diff-view-removed.tag-diff-view-hidden{display:none}.stt-tdv{& tr:not(.tdv-elipsis){cursor:alias}& tr.tdv-elipsis{cursor:pointer}& .stt-tdv a.user{display:unset}& [data-parent],& [data-rating],& .tdv-diff-col{text-align:center}& .tdv-ver-col{text-align:right}& .tdv-usr-col,& .tdv-src-col{text-align:left}& td[data-rating]{padding-left:.5rem}}.stt-table.stt-tdv .tdv-selected{background:var(--table-row-hover-background)}.tdv-elipsis td{color:var(--muted-text-color);font-style:italic;text-align:center!important}.tdv-added span{color:var(--forum-topic-status-approved-color)}.tdv-removed span{color:var(--forum-topic-status-new-color)}:is(#post-info-rating.tag-diff-view,.stt-tdv){& :is([data-rating=""],[data-rating=\?]){color:var(--muted-text-color)}& [data-rating=g]{color:var(--meta-tag-color)}& [data-rating=s]{color:var(--copyright-tag-color)}& [data-rating=q]{color:var(--character-tag-color)}& [data-rating=e]{color:var(--meta-tag-color)}}'
+    ".stt-bubble:has(.stt-table){z-index:1}.stt-table{margin-right:.2rem}.stt-table thead tr{border-bottom:2px solid var(--table-header-border-color)}.stt-table tbody tr:not(:last-child){border-bottom:1px solid var(--table-row-border-color)}.stt-table tbody tr:hover{background:var(--table-row-hover-background)}.stt-table tr:nth-child(2n){background:var(--table-even-row-background)}.stt-table :is(td,th){text-overflow:ellipsis;white-space:nowrap;max-width:120px;padding-right:.5rem;line-height:1.25;overflow:hidden}.stt-table th{text-align:center;user-select:none}" +
+      '.stt-content{&:has(.stt-tdv){overscroll-behavior-x:contain;scrollbar-width:thin;max-height:240px;margin-right:.1em;overflow:hidden auto}&:has(.tdv-src-col){max-width:100vw}}.categorized-tag-list>h3:has(+ul:not(:has(.tag-diff-view-removed:not(.tag-diff-view-hidden)))),.categorized-tag-list>ul:not(:has(.tag-diff-view-removed:not(.tag-diff-view-hidden))){display:none}.stt-tdv tr.tdv-added.tdv-selected,.stt-tdv tr.tdv-added:hover,.tag-diff-view-added,.tag-diff-view-removed.tag-diff-view-reversed,.tag-diff-view-unchanged.tag-diff-view-added{background-color:var(--wiki-page-versions-diff-ins-background)}.tag-diff-view-added:hover{background-color:color-mix(in srgb, var(--wiki-page-versions-diff-ins-background) 80%, #fff)}.stt-tdv tr.tdv-removed.tdv-selected,.stt-tdv tr.tdv-removed:hover,.tag-diff-view-added.tag-diff-view-reversed,.tag-diff-view-removed,.tag-diff-view-unchanged.tag-diff-view-removed{background-color:var(--wiki-page-versions-diff-del-background)}.tag-diff-view-removed:hover{background-color:color-mix(in srgb, var(--wiki-page-versions-diff-del-background) 80%, #fff)}.stt-tdv tr.tdv-first.tdv-selected,.tag-diff-view-first,.tag-diff-view-unchanged{background-color:var(--default-border-color)}.tag-diff-view-first:hover,.tag-diff-view-unchanged:hover{background-color:color-mix(in srgb, var(--default-border-color) 80%, #fff)}.tag-diff-view-dimmed{opacity:.3}.tag-diff-view.tag-diff-view-hidden{background-color:unset}.tag-diff-view-removed.tag-diff-view-hidden{display:none}.stt-tdv{& tr:not(.tdv-elipsis){cursor:alias}& tr.tdv-elipsis{cursor:pointer}& .tdv-usr-col a.user{display:unset}& [data-parent],& [data-rating],& .tdv-diff-col{text-align:center}& .tdv-ver-col{text-align:right}& .tdv-usr-col,& .tdv-src-col{text-align:left}& .tdv-src-col{max-width:160px}& tr:hover .tdv-src-col,& .tdv-selected .tdv-src-col{white-space:normal;word-break:break-all}& td[data-rating]{padding-left:.5rem}}.stt-table.stt-tdv .tdv-selected{background:var(--table-row-hover-background)}.tdv-elipsis td{color:var(--muted-text-color);font-style:italic;text-align:center!important}.tdv-added span{color:var(--forum-topic-status-approved-color)}.tdv-removed span{color:var(--forum-topic-status-new-color)}:is(#post-info-rating.tag-diff-view,.stt-tdv){& :is([data-rating=""],[data-rating=\?]){color:var(--muted-text-color)}& [data-rating=g]{color:var(--meta-tag-color)}& [data-rating=s]{color:var(--copyright-tag-color)}& [data-rating=q]{color:var(--character-tag-color)}& [data-rating=e]{color:var(--meta-tag-color)}}'
   );
 };
 
@@ -245,7 +251,7 @@ TDV.initialize = async function () {
     this.tagList.addEventListener("click", async e => {
       let el = e.target;
       if (el.tagName !== "LI" && el.parentElement.tagName === "LI") el = el.parentElement;
-      if (!this.locked && el.classList.contains("tag-diff-view") && !el.classList.contains("tag-diff-view-hidden")) await $(el).stt("show");
+      if (!this.locked && el.classList.contains("tag-diff-view") && !el.classList.contains("tag-diff-view-hidden")) await Stt.getInstance(el).show();
     });
   }
 };
@@ -383,7 +389,7 @@ TDV.parsingSpecialMetatag = function () {
       if (latest === first) result.status[meta] = 0;
       else result.status[meta] = 1;
       result.wiki[meta] = meta === "parent" ? "help:post_relationships" : meta === "rating" ? "howto:rate" : "help:image_source";
-      result.search[meta] = this.buildSearchString(meta, latest);
+      result.search[meta] = latest;
       result.tags.push(meta);
       result.fakeTagCache[meta] = {
         name: meta,
@@ -435,9 +441,9 @@ TDV.classifyVersionData = function () {
         this.TAG_REMOVED.add(tag);
       }
     }
-    if (parent_changed || version === 1) this.PARENT_HISTORY.push({ parent: parent_id, ..._detail });
-    if (rating_changed || version === 1) this.RATING_HISTORY.push({ rating, ..._detail });
-    if (source_changed || version === 1) this.SOURCE_HISTORY.push({ source, ..._detail });
+    if (TDV_SHOW_MORE_CHANGES.parent && (parent_changed || version === 1)) this.PARENT_HISTORY.push({ parent: parent_id, ..._detail });
+    if (TDV_SHOW_MORE_CHANGES.rating && (rating_changed || version === 1)) this.RATING_HISTORY.push({ rating, ..._detail });
+    if (TDV_SHOW_MORE_CHANGES.source && (source_changed || version === 1)) this.SOURCE_HISTORY.push({ source, ..._detail });
   }
 };
 
@@ -451,8 +457,9 @@ TDV.insertTagElements = function (insertRemovedTags = false) {
       li.classList.add(status[tagName] === 1 ? "tag-diff-view-added" : "tag-diff-view-unchanged");
       li.querySelector(".wiki-link").href = `/wiki_pages/${wiki[tagName]}`;
       const a = li.querySelector(".search-tag");
-      const searchTag = search[tagName];
-      a.textContent = searchTag.length > 24 ? searchTag.slice(0, 24) + "..." : searchTag;
+      const searchTag = this.buildSearchString(tagName, search[tagName]);
+      const shownString = `${tagName}:${search[tagName] || "none"}`;
+      a.textContent = shownString.length > 24 ? shownString.slice(0, 24) + "..." : shownString;
       a.href = `/posts?tags=${searchTag}`;
       li.querySelector(".post-count").hidden = true;
     } else li.classList.add("tag-diff-view-removed");
@@ -510,12 +517,11 @@ TDV.highlightByVersion = async function (tBody, currentRow, tooltipInstance) {
   let currentVersion = currentRow.dataset.version;
   if (this.mode === 1 && currentRow.classList.contains("tdv-removed")) {
     delete tBody.dataset.lastSelected;
-    const $el = tooltipInstance.$element,
-      el = tooltipInstance.element;
+    const el = tooltipInstance.element;
     this.lastClicked = { element: el, version: currentVersion };
     tooltipInstance.close();
     await this.loadDetails();
-    await $el.stt("show");
+    await tooltipInstance.show();
     el.scrollIntoView({ behavior: "smooth", block: "center" });
     return;
   }
@@ -537,7 +543,8 @@ TDV.highlightByVersion = async function (tBody, currentRow, tooltipInstance) {
         else if (li.classList.contains("tag-diff-view-unchanged")) li.classList.add("tag-diff-view-added");
         const a = li.querySelector(".search-tag");
         const searchTag = this.buildSearchString(tag, record[tag]);
-        a.textContent = searchTag.length > 24 ? searchTag.slice(0, 24) + "..." : searchTag;
+        const shownString = `${tag}:${record[tag] || "none"}`;
+        a.textContent = shownString.length > 24 ? shownString.slice(0, 24) + "..." : shownString;
         a.href = "/posts?tags=" + searchTag;
       } else {
         li.classList.add("tag-diff-view-dimmed");
@@ -568,7 +575,8 @@ TDV.resetHighlightedVersion = function (tBody, version) {
       const a = li.querySelector(".search-tag");
       const record = this[`${tag.toUpperCase()}_HISTORY`][0];
       const searchTag = this.buildSearchString(tag, record[tag]);
-      a.textContent = searchTag.length > 24 ? searchTag.slice(0, 24) + "..." : searchTag;
+      const shownString = `${tag}:${record[tag] || "none"}`;
+      a.textContent = shownString.length > 24 ? shownString.slice(0, 24) + "..." : shownString;
       a.href = "/posts?tags=" + searchTag;
     }
     li.classList.remove("tag-diff-view-dimmed", "tag-diff-view-reversed", "tag-diff-view-first");
@@ -577,18 +585,12 @@ TDV.resetHighlightedVersion = function (tBody, version) {
 };
 
 TDV.loadTooltip = function () {
-  $("div.categorized-tag-list li.tag-diff-view:not(.stt-style)").stt({
+  Stt.init("div.categorized-tag-list li.tag-diff-view:not(.stt-style)", {
     width: "auto",
     offsetX: 80,
     absoluteY: -10,
     trigger: "manual",
     templateEngineFunc: (_, instance) => {
-      instance.tooltip().find(".stt-content").css({
-        overflow: "hidden auto",
-        "max-height": "240px",
-        "overscroll-behavior-x": "contain",
-        "scrollbar-width": "thin"
-      });
       const tag = instance.element.dataset.tagName;
       let html = '<table class="text-xs stt-table stt-tdv"><thead>';
       switch (tag) {
@@ -613,8 +615,9 @@ TDV.loadTooltip = function () {
         case "source":
           html += "<tr><th>Ver</th><th>Updater</th><th>Source</th></tr></thead><tbody>";
           this.SOURCE_HISTORY.forEach(({ source, ...versionInfo }, i) => {
-            let sourceCell = `<td>${source || ""}</td>`;
+            let sourceCell;
             if (/^https?:\/\/.+/.test(source)) sourceCell = `<td class="tdv-src-col"><a href="${source}" title="${source}" target="_blank">${source}</a></td>`;
+            else sourceCell = source ? `<td class="tdv-src-col"><span title="${source}">${source}</span></td>` : '<td class="tdv-src-col"></td>';
             html += this.buildTooltipContentRow(versionInfo, sourceCell, true, this.SOURCE_HISTORY, i);
           });
           break;
@@ -633,32 +636,29 @@ TDV.loadTooltip = function () {
       html += "</tbody></table>";
       return html;
     },
-    onShow: (_, __, instance) => {
-      instance
-        .tooltip()
-        .find(".stt-tdv>tbody")
-        .on("click", async e => {
-          const el = e.target;
-          const tBody = e.currentTarget;
-          if (el.tagName === "A") return;
-          const tr = el.closest("tr");
-          if (tr.classList.contains("tdv-elipsis")) {
-            instance.close();
-            await this.loadDetails();
-            instance.$element.stt("show");
-            instance.element.scrollIntoView({ behavior: "smooth", block: "center" });
-            return;
-          }
-          this.highlightByVersion(tBody, tr, instance);
-        });
+    onShow: (instance, tooltip) => {
+      tooltip.querySelector(".stt-tdv>tbody").addEventListener("click", async e => {
+        const el = e.target;
+        const tBody = e.currentTarget;
+        if (el.tagName === "A") return;
+        const tr = el.closest("tr");
+        if (tr.classList.contains("tdv-elipsis")) {
+          instance.close();
+          await this.loadDetails();
+          await instance.show();
+          instance.element.scrollIntoView({ behavior: "smooth", block: "center" });
+          return;
+        }
+        this.highlightByVersion(tBody, tr, instance);
+      });
       if (this.lastClicked) {
         const { element, version } = this.lastClicked;
-        if (element === instance.element) instance.tooltip().find(`tr[data-version=${version}]`).trigger("click");
+        if (element === instance.element) tooltip.querySelector(`tr[data-version=${version}]`).click();
         this.lastClicked = null;
       }
     },
-    onHide: (_, __, instance) => {
-      const tBody = instance.tooltip().find(".stt-tdv>tbody")[0];
+    onHide: (_, tooltip) => {
+      const tBody = tooltip.querySelector(".stt-tdv>tbody");
       tBody && this.resetHighlightedVersion(tBody, tBody.dataset.lastSelected);
     }
   });
@@ -668,17 +668,17 @@ Booru.BPHLoaded(() => {
   const controller = document.body.dataset.controller,
     action = document.body.dataset.action;
   if (controller == "posts" && action == "show") {
-    if (!$.fn.stt) simpleTooltip();
+    if ("undefined" === typeof Stt) simpleTooltip();
     TDV.initialize();
-    window.Danbooru.TDV = TDV;
   }
 });
 
 function simpleTooltip() {
   Utils.addStyle(
-    `.stt-bubble,.stt-bubble>.stt-arrow{-webkit-box-sizing:border-box;-moz-box-sizing:border-box;box-sizing:border-box}.stt-bubble{--stt-bgcolor:var(--post-tooltip-background-color);--stt-title-bgcolor:var(--post-tooltip-header-background-color);--stt-arrow-color:var(--stt-bgcolor);background:var(--stt-bgcolor);border:1px solid var(--post-tooltip-border-color);position:absolute;text-align:center;border-radius:4px;z-index:9999;box-shadow:var(--shadow-lg)}.stt-bubble .stt-title{background:var(--stt-title-bgcolor);font-size:10px;border-radius:3px 3px 0 0}.stt-content{word-wrap:break-word;padding:.5em}.stt-bubble>.stt-arrow{position:absolute;border-width:0;pointer-events:none;left:50%;margin-left:0}.stt-bubble>.stt-arrow::after,.stt-bubble>.stt-arrow::before{content:'';position:absolute;left:0;border-style:solid;border-color:transparent}.stt-bubble.top>.stt-arrow{top:100%}.stt-bubble.top>.stt-arrow::before{top:0;border-width:7px 7px 0;border-top-color:var(--stt-arrow-color)}.stt-bubble.top>.stt-arrow::after{top:1px;border-width:7px 7px 0;border-top-color:var(--post-tooltip-border-color);z-index:-1}.stt-bubble.bottom>.stt-arrow{bottom:100%}.stt-bubble.bottom>.stt-arrow::before{bottom:0;border-width:0 7px 7px;border-bottom-color:var(--stt-arrow-color)}.stt-bubble.bottom>.stt-arrow::after{bottom:1px;border-width:0 7px 7px;border-bottom-color:var(--post-tooltip-border-color);z-index:-1}`
+    `.stt-bubble,.stt-bubble>.stt-arrow{box-sizing:border-box}.stt-bubble{--stt-bgcolor:var(--post-tooltip-background-color);--stt-title-bgcolor:var(--post-tooltip-header-background-color);--stt-border-color:var(--post-tooltip-border-color);--stt-arrow-color:var(--stt-bgcolor);--stt-z-index:9999;background:var(--stt-bgcolor);border:1px solid var(--stt-border-color);text-align:center;z-index:var(--stt-z-index);border-radius:4px;position:absolute;box-shadow:0 10px 15px -3px #0000001a,0 4px 6px -2px #0000000d}.stt-bubble .stt-title{background:var(--stt-title-bgcolor);border-radius:3px 3px 0 0;font-size:10px}.stt-content{overflow-wrap:break-word;padding:.5em}.stt-bubble>.stt-arrow{pointer-events:none;border-width:0;margin-left:0;position:absolute;left:50%}.stt-bubble>.stt-arrow:before,.stt-bubble>.stt-arrow:after{content:"";border-style:solid;border-color:#0000;position:absolute;left:0}.stt-bubble.top>.stt-arrow{top:100%}.stt-bubble.top>.stt-arrow:before{border-width:7px 7px 0;border-top-color:var(--stt-arrow-color);top:0}.stt-bubble.top>.stt-arrow:after{border-width:7px 7px 0;border-top-color:var(--stt-border-color);z-index:-1;top:1px}.stt-bubble.bottom>.stt-arrow{bottom:100%}.stt-bubble.bottom>.stt-arrow:before{border-width:0 7px 7px;border-bottom-color:var(--stt-arrow-color);bottom:0}.stt-bubble.bottom>.stt-arrow:after{border-width:0 7px 7px;border-bottom-color:var(--stt-border-color);z-index:-1;bottom:1px}`
   );
-  // Simple Tooltip v1.0.14 - Forked from [tipso](https://github.com/object505/tipso)
+  // Simple Tooltip v2.0
   // prettier-ignore
-  ((t,e)=>{const s="stt",i={background:null,titleBackground:null,titleContent:"",width:200,offsetX:0,absoluteY:0,content:null,fetchContentUrl:null,fetchContentBuffer:0,contentElementId:null,useTitle:!1,templateEngineFunc:null,onBeforeShow:null,onShow:null,onHide:null,trigger:"hover"};let n=null,o=0;class h{constructor(n,h){this.element=n,this.$element=t(this.element),this.doc=t(document),this.win=t(e),this.settings={...i,...h,...this.$element.data("stt")},this._title=this.$element.attr("title"),this.mode="hide",this._id=++o,this._ns=`${s}_${this._id}`,this.init()}init(){const t=this.$element;t.addClass("stt-style").removeAttr("title");let e=null,s=null;"hover"===this.settings.trigger&&(t.on(`mouseenter.${this._ns}`,(t=>{t.ctrlKey||t.altKey||(clearTimeout(e),clearTimeout(s),s=setTimeout((()=>this.show()),150))})).on(`mouseleave.${this._ns}`,(()=>{clearTimeout(e),clearTimeout(s),e=setTimeout((()=>this.hide()),150),this.tooltip().on(`mouseenter.${this._ns}`,(()=>{this.mode="tooltipHover"})).on(`mouseleave.${this._ns}`,(()=>{this.mode="show",clearTimeout(e),e=setTimeout((()=>this.hide()),150)})).on(`contextmenu.${this._ns}`,(()=>{this.isContextMenuOpen=!0,this.win.on(`mouseenter.${this._ns}`,(t=>{this.tooltip()[0].contains(t.target)||(this.isContextMenuOpen=!1,this.mode="show",this.hide())}))}))})),this.element.matches(":hover")&&this.show()),this.settings.fetchContentUrl&&(this.fetchContent=null)}tooltip(){return this.stt_bubble||(this.stt_bubble=t('<div class="stt-bubble"><div class="stt-title"></div><div class="stt-content"></div><div class="stt-arrow"></div></div>')),this.stt_bubble}async show(){n&&n!==this&&n.hide(!0),n=this;const t=this.tooltip(),e=this.win;if("function"==typeof this.settings.onBeforeShow&&this.settings.onBeforeShow(this.$element,this.element,this),t.css({"--stt-bgcolor":this.settings.background,"--stt-title-bgcolor":this.settings.titleBackground,width:this.settings.width||200}),this.mode="show",t.find(".stt-content").html(await this.content()),t.find(".stt-title").html(this.titleContent()),l(this),e.on(`resize.${this._ns}`,(()=>l(this))),clearTimeout(this.timeout),"hide"===this.mode)return this.hide(!0);this.timeout=setTimeout((()=>{t.appendTo("body").stop(!0,!0).fadeIn(200,(()=>{"function"==typeof this.settings.onShow&&this.settings.onShow(this.$element,this.element,this)})),"manual"===this.settings.trigger&&setTimeout((()=>{e.on(`click.${this._ns}`,(e=>{t[0].contains(e.target)||this.$element[0].contains(e.target)||this.hide(!0)}))}),0)}),200)}hide(t=!1){const e=this.tooltip(),s=t?0:50;clearTimeout(this.timeout),this.timeout=setTimeout((()=>{"tooltipHover"===this.mode||this.isContextMenuOpen||e.stop(!0,!0).fadeOut(200,(()=>{e.remove(),"function"==typeof this.settings.onHide&&"show"===this.mode&&this.settings.onHide(this.$element,this.element,this),this.mode="hide",this.win.off(`.${this._ns}`),n===this&&(n=null)}))}),s)}close(){this.hide(!0)}destroy(){this.$element.off(`.${this._ns}`).removeData(s).removeClass("stt-style").attr("title",this._title),this.win.off(`.${this._ns}`)}titleContent(){return this.settings.titleContent||this.$element.data("stt-title")}async content(){let e;return this.settings.fetchContentUrl?this._fetchContent?e=this._fetchContent:(e=await(await fetch(this.settings.fetchContentUrl)).text(),this.settings.fetchContentBuffer>0?(this._fetchContent=e,setTimeout((()=>{this._fetchContent=null}),this.settings.fetchContentBuffer)):this._fetchContent=null):e=this.settings.contentElementId?t(`#${this.settings.contentElementId}`).text():this.settings.content?this.settings.content:this.settings.useTitle?this._title:this.$element.data("stt"),this.settings.templateEngineFunc&&(e=this.settings.templateEngineFunc(e,this)),e}update(t,e){if(!e)return this.settings[t];this.settings[t]=e}}function l(e){const s=e.tooltip(),i=e.$element,n=t(window);let{width:o,height:h}=function(t){const e=t.clone().css("visibility","hidden").appendTo("body"),s=e.outerHeight(),i=e.outerWidth();return e.remove(),{width:i,height:s}}(s),l=i.offset().left+i.outerWidth()/2-o/2+e.settings.offsetX,r=i.offset().top-h-10-e.settings.absoluteY;const c=e.titleContent()?"var(--stt-title-bgcolor)":"var(--stt-bgcolor)";if(s.find(".stt-arrow").css({marginLeft:-7,marginTop:""}),r<n.scrollTop()?(r=i.offset().top+i.outerHeight()+10+e.settings.absoluteY,s.css({"--stt-arrow-color":c}).removeClass("top bottom").addClass("bottom")):s.css({"--stt-arrow-color":"var(--stt-bgcolor)"}).removeClass("top bottom").addClass("top"),l<n.scrollLeft()&&(s.find(".stt-arrow").css({marginLeft:l-7}),l=10),l+o>n.innerWidth()){const t=n.innerWidth()-(l+o);s.find(".stt-arrow").css({marginLeft:-t-7,marginTop:""}),l+=t-10}s.css({left:l,top:r})}t.fn[s]=function(e){if("object"==typeof e||void 0===e)return this.each((function(){t.data(this,`plugin_${s}`)||t.data(this,`plugin_${s}`,new h(this,e))}));if("string"==typeof e&&"_"!==e[0]&&"init"!==e){let i;return this.each((function(){const n=t.data(this,`plugin_${s}`);n instanceof h&&"function"==typeof n[e]&&(i=n[e].apply(n,Array.prototype.slice.call(arguments,1))),"destroy"===e&&t.data(this,`plugin_${s}`,null)})),void 0!==i?i:this}}})(jQuery,"undefined"!=typeof unsafeWindow&&unsafeWindow&&unsafeWindow!==window?unsafeWindow:window)
+  var Stt=(()=>{var u=Object.defineProperty;var b=Object.getOwnPropertyDescriptor;var g=Object.getOwnPropertyNames;var p=Object.prototype.hasOwnProperty;var v=(n,t)=>{for(var e in t)u(n,e,{get:t[e],enumerable:!0})},w=(n,t,e,i)=>{if(t&&typeof t=="object"||typeof t=="function")for(let s of g(t))!p.call(n,s)&&s!==e&&u(n,s,{get:()=>t[s],enumerable:!(i=b(t,s))||i.enumerable});return n};var T=n=>w(u({},"__esModule",{value:!0}),n);var A={};v(A,{Stt:()=>a,default:()=>P});var y={background:null,titleBackground:null,titleContent:"",width:200,offsetX:0,absoluteY:0,content:null,fetchContentUrl:null,fetchContentBuffer:0,contentElementId:null,useTitle:!1,templateEngineFunc:null,onBeforeShow:null,onShow:null,onHide:null,trigger:"hover"},c=new WeakMap,l=null;function E(n){if(!n||!n.startsWith("{"))return null;try{let t=JSON.parse(n);return t&&typeof t=="object"?t:null}catch{return null}}function f(n){return typeof n=="string"?document.querySelector(n):n}var a=class n{constructor(t,e={}){let i=f(t);if(!i)throw new Error("Stt: target element not found.");let s=c.get(i);if(s)return s;this.element=i,this.settings={...y,...e,...E(i.getAttribute("data-stt"))},this._title=i.getAttribute("title"),this.mode="hide",this._ctxMenuOpen=!1,this._ac=new AbortController,this._openAc=null,this._fetchAc=null,this._fetchCache=null,this._hoverTimer=null,this._showTimer=null,this._hideTimer=null,this._anim=null,this._bubble=null,c.set(i,this),this._init()}static getInstance(t){let e=f(t);return e&&c.get(e)||null}static init(t,e={}){let i=typeof t=="string"?document.querySelectorAll(t):t instanceof Element?[t]:t;return Array.from(i,s=>new n(s,e))}_init(){let t=this.element,{signal:e}=this._ac;t.classList.add("stt-style"),this._title!==null&&t.removeAttribute("title"),this.settings.trigger==="hover"&&(t.addEventListener("mouseenter",i=>{i.ctrlKey||i.altKey||(clearTimeout(this._hoverTimer),this._hoverTimer=setTimeout(()=>this.show(),150))},{signal:e}),t.addEventListener("mouseleave",()=>{clearTimeout(this._hoverTimer),this._hoverTimer=setTimeout(()=>this.hide(),150)},{signal:e}),t.matches(":hover")&&this.show())}_getBubble(){if(this._bubble)return this._bubble;let t=document.createElement("div");t.className="stt-bubble",t.innerHTML='<div class="stt-title"></div><div class="stt-content"></div><div class="stt-arrow"></div>';let{signal:e}=this._ac;return this.settings.trigger==="hover"&&(t.addEventListener("mouseenter",()=>{this.mode="tooltipHover",clearTimeout(this._hoverTimer),clearTimeout(this._hideTimer)},{signal:e}),t.addEventListener("mouseleave",()=>{this.mode="show",clearTimeout(this._hoverTimer),this._hoverTimer=setTimeout(()=>this.hide(),150)},{signal:e}),t.addEventListener("contextmenu",()=>{this._ctxMenuOpen=!0,document.addEventListener("mouseover",i=>{t.contains(i.target)||(this._ctxMenuOpen=!1,this.mode="show",this.hide())},{signal:this._openAc?.signal})},{signal:e})),this._bubble=t,t}async show(){l&&l!==this&&l.hide(!0),l=this;let t=this._getBubble();typeof this.settings.onBeforeShow=="function"&&this.settings.onBeforeShow(this,t);let{background:e,titleBackground:i,width:s}=this.settings;e?t.style.setProperty("--stt-bgcolor",e):t.style.removeProperty("--stt-bgcolor"),i?t.style.setProperty("--stt-title-bgcolor",i):t.style.removeProperty("--stt-title-bgcolor"),t.style.width=typeof s=="number"?`${s}px`:s||"200px",this.mode="show";let h=await this._resolveContent();this.mode!=="hide"&&(t.querySelector(".stt-content").innerHTML=h??"",t.querySelector(".stt-title").innerHTML=this._resolveTitle()??"",this._openAc?.abort(),this._openAc=new AbortController,window.addEventListener("resize",()=>this._reposition(),{signal:this._openAc.signal}),clearTimeout(this._showTimer),clearTimeout(this._hideTimer),this._showTimer=setTimeout(()=>{if(this.mode==="hide")return;this._anim?.cancel(),t.style.visibility="hidden",document.body.append(t),this._reposition(),t.style.visibility="";let o=new ResizeObserver(()=>{t.isConnected&&this._reposition()});o.observe(t),this._openAc?.signal.addEventListener("abort",()=>o.disconnect(),{once:!0}),this._anim=t.animate([{opacity:0},{opacity:1}],{duration:200,easing:"ease-out"}),this._anim.onfinish=()=>{typeof this.settings.onShow=="function"&&this.settings.onShow(this,t)},this.settings.trigger==="manual"&&setTimeout(()=>{document.addEventListener("click",r=>{!t.contains(r.target)&&!this.element.contains(r.target)&&this.hide(!0)},{signal:this._openAc?.signal})},0)},200))}hide(t=!1){clearTimeout(this._showTimer),clearTimeout(this._hideTimer),this._fetchAc?.abort();let e=this._bubble,i=t?0:50;this._hideTimer=setTimeout(()=>{if(!t&&(this.mode==="tooltipHover"||this._ctxMenuOpen))return;let s=this.mode==="show";if(this.mode="hide",this._openAc?.abort(),this._openAc=null,l===this&&(l=null),!(!e||!e.isConnected)){if(this._anim?.cancel(),t){e.remove(),s&&typeof this.settings.onHide=="function"&&this.settings.onHide(this,e);return}this._anim=e.animate([{opacity:1},{opacity:0}],{duration:200,easing:"ease-in"}),this._anim.onfinish=()=>{e.remove(),s&&typeof this.settings.onHide=="function"&&this.settings.onHide(this,e)}}},i)}close(){this.hide(!0)}destroy(){clearTimeout(this._hoverTimer),clearTimeout(this._showTimer),clearTimeout(this._hideTimer),this._ac.abort(),this._openAc?.abort(),this._fetchAc?.abort(),this._anim?.cancel(),this._bubble?.remove(),this._bubble=null,l===this&&(l=null),this.element.classList.remove("stt-style"),this._title!==null&&this.element.setAttribute("title",this._title),c.delete(this.element)}update(t,e){return e!==void 0?(this.settings[t]=e,this):this.settings[t]}_resolveTitle(){return this.settings.titleContent||this.element.getAttribute("data-stt-title")||""}async _resolveContent(){let t=this.settings,e;if(t.fetchContentUrl)if(this._fetchCache!==null)e=this._fetchCache;else{this._fetchAc?.abort(),this._fetchAc=new AbortController;let i=await fetch(t.fetchContentUrl,{signal:this._fetchAc.signal});if(!i.ok)throw new Error(`Stt fetch failed: ${i.status}`);e=await i.text(),t.fetchContentBuffer>0&&(this._fetchCache=e,setTimeout(()=>{this._fetchCache=null},t.fetchContentBuffer))}else t.contentElementId?e=document.getElementById(t.contentElementId)?.textContent??"":t.content!==null?e=t.content:t.useTitle?e=this._title??"":e=this.element.getAttribute("data-stt")??"";return typeof t.templateEngineFunc=="function"&&(e=t.templateEngineFunc(e,this)),e}_reposition(){let t=this._bubble;if(!t)return;let e=t.querySelector(".stt-arrow"),i=this.element.getBoundingClientRect(),s=t.getBoundingClientRect(),h=10,o=i.left+window.scrollX+i.width/2-s.width/2+this.settings.offsetX,r=i.top+window.scrollY-s.height-h-this.settings.absoluteY,_=!!this._resolveTitle()?"var(--stt-title-bgcolor)":"var(--stt-bgcolor)";e.style.marginLeft="-7px",r<window.scrollY?(r=i.bottom+window.scrollY+h+this.settings.absoluteY,t.style.setProperty("--stt-arrow-color",_),t.classList.remove("top"),t.classList.add("bottom")):(t.style.setProperty("--stt-arrow-color","var(--stt-bgcolor)"),t.classList.remove("bottom"),t.classList.add("top"));let d=document.documentElement.clientWidth;if(o<0)e.style.marginLeft=`${o-7}px`,o=10;else if(o+s.width>d){let m=d-(o+s.width);e.style.marginLeft=`${-m-7}px`,o+=m-10}t.style.left=`${o}px`,t.style.top=`${r}px`}},P=a;return T(A);})();
+  if (Stt && Stt.default) ("undefined" != typeof unsafeWindow && unsafeWindow && unsafeWindow !== window ? unsafeWindow : window).Stt = Stt.default;
 }

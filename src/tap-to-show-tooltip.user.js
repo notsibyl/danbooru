@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name          Tap to show tooltip
 // @author        Sibyl
-// @version       0.2
+// @version       0.3
 // @icon          https://cdn.jsdelivr.net/gh/notsibyl/danbooru@main/danbooru.svg
 // @namespace     https://danbooru.donmai.us/forum_posts?search[creator_id]=817128&search[topic_id]=8502
 // @homepageURL   https://github.com/notsibyl/danbooru
@@ -18,7 +18,7 @@
 
   window.matchMedia("(max-width: 660px)").matches &&
     $(document)
-      .find(".post-score>a,.post-favcount>a,a.stt-style")
+      .find(".post-score>a,.post-favcount>a,a.stt")
       .on("click", function (event) {
         const el = event.currentTarget;
         if (!el.dataset.focused) {

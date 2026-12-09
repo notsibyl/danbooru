@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name          More Tooltips
 // @author        Sibyl
-// @version       2.92
+// @version       2.95
 // @icon          https://cdn.jsdelivr.net/gh/notsibyl/danbooru@main/danbooru.svg
 // @namespace     https://danbooru.donmai.us/forum_posts?search[creator_id]=817128&search[topic_id]=8502
 // @homepageURL   https://github.com/notsibyl/danbooru
@@ -19,9 +19,8 @@ const TDV_SHOW_MORE_CHANGES = {
   source: true
 };
 
-// Media assets preview settings
-const ASSET_PREVIEW_SIZE = 360; // 180, 720
-const DISPLAY_IMAGE_HEIGHT = 240;
+// Media asset preview setting
+const ASSET_DISPLAY_SIZE = 240;
 
 const Utils = {
   createElement: (tag, props = {}) => {
@@ -70,16 +69,23 @@ const Booru = {
 const TooltipHelper = {
   initialize() {
     Utils.addStyle(
-      `.stt-bubble,.stt-bubble>.stt-arrow{box-sizing:border-box}.stt-bubble{--stt-bgcolor:var(--post-tooltip-background-color);--stt-title-bgcolor:var(--post-tooltip-header-background-color);--stt-border-color:var(--post-tooltip-border-color);--stt-arrow-color:var(--stt-bgcolor);--stt-z-index:9999;background:var(--stt-bgcolor);border:1px solid var(--stt-border-color);text-align:center;z-index:var(--stt-z-index);border-radius:4px;position:absolute;box-shadow:0 10px 15px -3px #0000001a,0 4px 6px -2px #0000000d}.stt-bubble .stt-title{background:var(--stt-title-bgcolor);border-radius:3px 3px 0 0;font-size:10px}.stt-content{overflow-wrap:break-word;padding:.5em}.stt-bubble>.stt-arrow{pointer-events:none;border-width:0;margin-left:0;position:absolute;left:50%}.stt-bubble>.stt-arrow:before,.stt-bubble>.stt-arrow:after{content:"";border-style:solid;border-color:#0000;position:absolute;left:0}.stt-bubble.top>.stt-arrow{top:100%}.stt-bubble.top>.stt-arrow:before{border-width:7px 7px 0;border-top-color:var(--stt-arrow-color);top:0}.stt-bubble.top>.stt-arrow:after{border-width:7px 7px 0;border-top-color:var(--stt-border-color);z-index:-1;top:1px}.stt-bubble.bottom>.stt-arrow{bottom:100%}.stt-bubble.bottom>.stt-arrow:before{border-width:0 7px 7px;border-bottom-color:var(--stt-arrow-color);bottom:0}.stt-bubble.bottom>.stt-arrow:after{border-width:0 7px 7px;border-bottom-color:var(--stt-border-color);z-index:-1;bottom:1px}` +
-        `.stt-content>div.artist-info{display:flex;flex-direction:column}.stt-content>div.artist-info>ul{max-height:240px;padding-right:.2rem;margin-bottom:.3rem;text-align:left}.stt-content>div.artist-info li{line-height:1.5;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.stt-bubble div.artist-info>p:last-of-type{display:inline-block;text-align:left;margin:0}.stt-content>div.artist-info>p>span:last-of-type{float:right;margin-right:.3rem;color:var(--muted-text-color)}` +
-        ".stt-bubble:has(.stt-table){z-index:1}.stt-table{margin-right:.2rem}.stt-table thead tr{border-bottom:2px solid var(--table-header-border-color)}.stt-table tbody tr:not(:last-child){border-bottom:1px solid var(--table-row-border-color)}.stt-table tbody tr:hover{background:var(--table-row-hover-background)}.stt-table tr:nth-child(2n){background:var(--table-even-row-background)}.stt-table :is(td,th){text-overflow:ellipsis;white-space:nowrap;max-width:120px;padding-right:.5rem;line-height:1.25;overflow:hidden}.stt-table th{text-align:center;user-select:none}" +
-        "table.stt-favgroup-table td,table.stt-favgroup-table th:first-child{text-align:left}.stt-content:has(.stt-favgroup-table){overscroll-behavior-x:contain;scrollbar-width:thin;max-height:240px;margin-right:.1em;overflow:hidden auto;& a.user{display:unset}}" +
-        '.stt-content{&:has(.stt-tdv){overscroll-behavior-x:contain;scrollbar-width:thin;max-height:240px;margin-right:.1em;overflow:hidden auto}&:has(.tdv-src-col){max-width:100vw}}.categorized-tag-list>h3:has(+ul:not(:has(.tag-diff-view-removed:not(.tag-diff-view-hidden)))),.categorized-tag-list>ul:not(:has(.tag-diff-view-removed:not(.tag-diff-view-hidden))){display:none}.stt-tdv tr.tdv-added.tdv-selected,.stt-tdv tr.tdv-added:hover,.tag-diff-view-added,.tag-diff-view-removed.tag-diff-view-reversed,.tag-diff-view-unchanged.tag-diff-view-added{background-color:var(--wiki-page-versions-diff-ins-background)}.tag-diff-view-added:hover{background-color:color-mix(in srgb, var(--wiki-page-versions-diff-ins-background) 80%, #fff)}.stt-tdv tr.tdv-removed.tdv-selected,.stt-tdv tr.tdv-removed:hover,.tag-diff-view-added.tag-diff-view-reversed,.tag-diff-view-removed,.tag-diff-view-unchanged.tag-diff-view-removed{background-color:var(--wiki-page-versions-diff-del-background)}.tag-diff-view-removed:hover{background-color:color-mix(in srgb, var(--wiki-page-versions-diff-del-background) 80%, #fff)}.stt-tdv tr.tdv-first.tdv-selected,.tag-diff-view-first,.tag-diff-view-unchanged{background-color:var(--default-border-color)}.tag-diff-view-first:hover,.tag-diff-view-unchanged:hover{background-color:color-mix(in srgb, var(--default-border-color) 80%, #fff)}.tag-diff-view-dimmed{opacity:.3}.tag-diff-view.tag-diff-view-hidden{background-color:unset}.tag-diff-view-removed.tag-diff-view-hidden{display:none}.stt-tdv{& tr:not(.tdv-elipsis){cursor:alias}& tr.tdv-elipsis{cursor:pointer}& .tdv-usr-col a.user{display:unset}& [data-parent],& [data-rating],& .tdv-diff-col{text-align:center}& .tdv-ver-col{text-align:right}& .tdv-usr-col,& .tdv-src-col{text-align:left}& .tdv-src-col{max-width:160px}& tr:hover .tdv-src-col,& .tdv-selected .tdv-src-col{white-space:normal;word-break:break-all}& td[data-rating]{padding-left:.5rem}}.stt-table.stt-tdv .tdv-selected{background:var(--table-row-hover-background)}.tdv-elipsis td{color:var(--muted-text-color);font-style:italic;text-align:center!important}.tdv-added span{color:var(--forum-topic-status-approved-color)}.tdv-removed span{color:var(--forum-topic-status-new-color)}:is(#post-info-rating.tag-diff-view,.stt-tdv){& :is([data-rating=""],[data-rating=\?]){color:var(--muted-text-color)}& [data-rating=g]{color:var(--meta-tag-color)}& [data-rating=s]{color:var(--copyright-tag-color)}& [data-rating=q]{color:var(--character-tag-color)}& [data-rating=e]{color:var(--meta-tag-color)}}'
+      // Basic
+      `.stt-bubble,.stt-bubble>.stt-arrow{box-sizing:border-box}.stt-bubble{--stt-bgcolor:var(--post-tooltip-background-color);--stt-title-bgcolor:var(--post-tooltip-header-background-color);--stt-border-color:var(--post-tooltip-border-color);--stt-arrow-color:var(--stt-bgcolor);--stt-z-index:1;background:var(--stt-bgcolor);border:1px solid var(--stt-border-color);text-align:center;z-index:var(--stt-z-index);box-shadow:var(--shadow-lg);border-radius:4px;position:absolute}.stt-bubble .stt-title{background:var(--stt-title-bgcolor);border-radius:3px 3px 0 0;font-size:10px}.stt-content{padding:.5em}.stt-bubble>.stt-arrow{pointer-events:none;border-width:0;margin-left:0;position:absolute;left:50%}.stt-bubble>.stt-arrow:before,.stt-bubble>.stt-arrow:after{content:"";border-style:solid;border-color:#0000;position:absolute;left:0}.stt-bubble.top>.stt-arrow{top:100%}.stt-bubble.top>.stt-arrow:before{border-width:7px 7px 0;border-top-color:var(--stt-arrow-color);top:0}.stt-bubble.top>.stt-arrow:after{border-width:7px 7px 0;border-top-color:var(--stt-border-color);z-index:-1;top:1px}.stt-bubble.bottom>.stt-arrow{bottom:100%}.stt-bubble.bottom>.stt-arrow:before{border-width:0 7px 7px;border-bottom-color:var(--stt-arrow-color);bottom:0}.stt-bubble.bottom>.stt-arrow:after{border-width:0 7px 7px;border-bottom-color:var(--stt-border-color);z-index:-1;bottom:1px}` +
+        // Table in tooltip
+        ".stt-table{.stt-content:has(>&){overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-gutter:stable;max-height:240px;padding:.5rem;overflow:auto}& a.user{display:unset}& thead tr{border-bottom:2px solid var(--table-header-border-color)}& tbody tr{&:not(:last-child){border-bottom:1px solid var(--table-row-border-color)}&:hover{background:var(--table-row-hover-background)}}& tr:nth-child(2n){background:var(--table-even-row-background)}& :is(td,th){text-overflow:ellipsis;white-space:nowrap;max-width:120px;padding-right:.5rem;line-height:1.25;overflow:hidden}& th{text-align:center;user-select:none}}" +
+        // Artist info
+        ".stt-artist-info>.stt-content{flex-direction:column;display:flex;& ul{text-align:left;max-height:240px;margin-bottom:.3rem}& li{text-overflow:ellipsis;white-space:nowrap;line-height:1.5;overflow:hidden}& p:last-of-type{text-align:left;margin:0;display:inline-block}&>p>span:last-of-type{float:right;color:var(--muted-text-color);margin-right:.3rem}}" +
+        // Media asset
+        `.stt-asset-preview{min-width:max-content;&>.stt-title{flex-direction:row;justify-content:center;align-items:center;gap:.2rem;height:1.3rem;padding:0 1rem;display:flex}& .stt-asset-container{display:inline-block}& .stt-content img{max-width:${ASSET_DISPLAY_SIZE}px;max-height:${ASSET_DISPLAY_SIZE}px}}` +
+        // Favgroup
+        ".stt-favgroup{& td,& th:first-child{text-align:left}}" +
+        // Tag Diff View
+        '.stt-content{&:has(.tdv-src-col){max-width:100vw}}.categorized-tag-list>h3:has(+ul:not(:has(.tag-diff-view-removed:not(.tag-diff-view-hidden)))),.categorized-tag-list>ul:not(:has(.tag-diff-view-removed:not(.tag-diff-view-hidden))){display:none}.stt-tdv tr.tdv-added.tdv-selected,.stt-tdv tr.tdv-added:hover,.tag-diff-view-added,.tag-diff-view-removed.tag-diff-view-reversed,.tag-diff-view-unchanged.tag-diff-view-added{background-color:var(--wiki-page-versions-diff-ins-background)}.tag-diff-view-added:hover{background-color:color-mix(in srgb, var(--wiki-page-versions-diff-ins-background) 80%, #fff)}.stt-tdv tr.tdv-removed.tdv-selected,.stt-tdv tr.tdv-removed:hover,.tag-diff-view-added.tag-diff-view-reversed,.tag-diff-view-removed,.tag-diff-view-unchanged.tag-diff-view-removed{background-color:var(--wiki-page-versions-diff-del-background)}.tag-diff-view-removed:hover{background-color:color-mix(in srgb, var(--wiki-page-versions-diff-del-background) 80%, #fff)}.stt-tdv tr.tdv-first.tdv-selected,.tag-diff-view-first,.tag-diff-view-unchanged{background-color:var(--default-border-color)}.tag-diff-view-first:hover,.tag-diff-view-unchanged:hover{background-color:color-mix(in srgb, var(--default-border-color) 80%, #fff)}.tag-diff-view-dimmed{opacity:.3}.tag-diff-view.tag-diff-view-hidden{background-color:unset}.tag-diff-view-removed.tag-diff-view-hidden{display:none}.stt-tdv{& tr:not(.tdv-elipsis){cursor:alias}& tr.tdv-elipsis{cursor:pointer}& [data-parent],& [data-rating],& .tdv-diff-col{text-align:center}& .tdv-ver-col{text-align:right}& .tdv-usr-col,& .tdv-src-col{text-align:left}& .tdv-src-col{max-width:160px}& tr:hover .tdv-src-col,& .tdv-selected .tdv-src-col{white-space:normal;word-break:break-all}& [data-rating]{padding-left:.5rem}& :is([data-rating=""],[data-rating=\?]){color:var(--muted-text-color)}& [data-rating=g]{color:var(--meta-tag-color)}& [data-rating=s]{color:var(--copyright-tag-color)}& [data-rating=q]{color:var(--character-tag-color)}& [data-rating=e]{color:var(--meta-tag-color)}}table.stt-table .tdv-selected{background:var(--table-row-hover-background)}.tdv-elipsis td{color:var(--muted-text-color);font-style:italic;text-align:center!important}.tdv-added span{color:var(--forum-topic-status-approved-color)}.tdv-removed span{color:var(--forum-topic-status-new-color)}'
     );
 
-    // Simple Tooltip v2.0
+    // Simple Tooltip v2.20
     // prettier-ignore
-    var Stt=(()=>{var u=Object.defineProperty;var b=Object.getOwnPropertyDescriptor;var g=Object.getOwnPropertyNames;var p=Object.prototype.hasOwnProperty;var v=(n,t)=>{for(var e in t)u(n,e,{get:t[e],enumerable:!0})},w=(n,t,e,i)=>{if(t&&typeof t=="object"||typeof t=="function")for(let s of g(t))!p.call(n,s)&&s!==e&&u(n,s,{get:()=>t[s],enumerable:!(i=b(t,s))||i.enumerable});return n};var T=n=>w(u({},"__esModule",{value:!0}),n);var A={};v(A,{Stt:()=>a,default:()=>P});var y={background:null,titleBackground:null,titleContent:"",width:200,offsetX:0,absoluteY:0,content:null,fetchContentUrl:null,fetchContentBuffer:0,contentElementId:null,useTitle:!1,templateEngineFunc:null,onBeforeShow:null,onShow:null,onHide:null,trigger:"hover"},c=new WeakMap,l=null;function E(n){if(!n||!n.startsWith("{"))return null;try{let t=JSON.parse(n);return t&&typeof t=="object"?t:null}catch{return null}}function f(n){return typeof n=="string"?document.querySelector(n):n}var a=class n{constructor(t,e={}){let i=f(t);if(!i)throw new Error("Stt: target element not found.");let s=c.get(i);if(s)return s;this.element=i,this.settings={...y,...e,...E(i.getAttribute("data-stt"))},this._title=i.getAttribute("title"),this.mode="hide",this._ctxMenuOpen=!1,this._ac=new AbortController,this._openAc=null,this._fetchAc=null,this._fetchCache=null,this._hoverTimer=null,this._showTimer=null,this._hideTimer=null,this._anim=null,this._bubble=null,c.set(i,this),this._init()}static getInstance(t){let e=f(t);return e&&c.get(e)||null}static init(t,e={}){let i=typeof t=="string"?document.querySelectorAll(t):t instanceof Element?[t]:t;return Array.from(i,s=>new n(s,e))}_init(){let t=this.element,{signal:e}=this._ac;t.classList.add("stt-style"),this._title!==null&&t.removeAttribute("title"),this.settings.trigger==="hover"&&(t.addEventListener("mouseenter",i=>{i.ctrlKey||i.altKey||(clearTimeout(this._hoverTimer),this._hoverTimer=setTimeout(()=>this.show(),150))},{signal:e}),t.addEventListener("mouseleave",()=>{clearTimeout(this._hoverTimer),this._hoverTimer=setTimeout(()=>this.hide(),150)},{signal:e}),t.matches(":hover")&&this.show())}_getBubble(){if(this._bubble)return this._bubble;let t=document.createElement("div");t.className="stt-bubble",t.innerHTML='<div class="stt-title"></div><div class="stt-content"></div><div class="stt-arrow"></div>';let{signal:e}=this._ac;return this.settings.trigger==="hover"&&(t.addEventListener("mouseenter",()=>{this.mode="tooltipHover",clearTimeout(this._hoverTimer),clearTimeout(this._hideTimer)},{signal:e}),t.addEventListener("mouseleave",()=>{this.mode="show",clearTimeout(this._hoverTimer),this._hoverTimer=setTimeout(()=>this.hide(),150)},{signal:e}),t.addEventListener("contextmenu",()=>{this._ctxMenuOpen=!0,document.addEventListener("mouseover",i=>{t.contains(i.target)||(this._ctxMenuOpen=!1,this.mode="show",this.hide())},{signal:this._openAc?.signal})},{signal:e})),this._bubble=t,t}async show(){l&&l!==this&&l.hide(!0),l=this;let t=this._getBubble();typeof this.settings.onBeforeShow=="function"&&this.settings.onBeforeShow(this,t);let{background:e,titleBackground:i,width:s}=this.settings;e?t.style.setProperty("--stt-bgcolor",e):t.style.removeProperty("--stt-bgcolor"),i?t.style.setProperty("--stt-title-bgcolor",i):t.style.removeProperty("--stt-title-bgcolor"),t.style.width=typeof s=="number"?`${s}px`:s||"200px",this.mode="show";let h=await this._resolveContent();this.mode!=="hide"&&(t.querySelector(".stt-content").innerHTML=h??"",t.querySelector(".stt-title").innerHTML=this._resolveTitle()??"",this._openAc?.abort(),this._openAc=new AbortController,window.addEventListener("resize",()=>this._reposition(),{signal:this._openAc.signal}),clearTimeout(this._showTimer),clearTimeout(this._hideTimer),this._showTimer=setTimeout(()=>{if(this.mode==="hide")return;this._anim?.cancel(),t.style.visibility="hidden",document.body.append(t),this._reposition(),t.style.visibility="";let o=new ResizeObserver(()=>{t.isConnected&&this._reposition()});o.observe(t),this._openAc?.signal.addEventListener("abort",()=>o.disconnect(),{once:!0}),this._anim=t.animate([{opacity:0},{opacity:1}],{duration:200,easing:"ease-out"}),this._anim.onfinish=()=>{typeof this.settings.onShow=="function"&&this.settings.onShow(this,t)},this.settings.trigger==="manual"&&setTimeout(()=>{document.addEventListener("click",r=>{!t.contains(r.target)&&!this.element.contains(r.target)&&this.hide(!0)},{signal:this._openAc?.signal})},0)},200))}hide(t=!1){clearTimeout(this._showTimer),clearTimeout(this._hideTimer),this._fetchAc?.abort();let e=this._bubble,i=t?0:50;this._hideTimer=setTimeout(()=>{if(!t&&(this.mode==="tooltipHover"||this._ctxMenuOpen))return;let s=this.mode==="show";if(this.mode="hide",this._openAc?.abort(),this._openAc=null,l===this&&(l=null),!(!e||!e.isConnected)){if(this._anim?.cancel(),t){e.remove(),s&&typeof this.settings.onHide=="function"&&this.settings.onHide(this,e);return}this._anim=e.animate([{opacity:1},{opacity:0}],{duration:200,easing:"ease-in"}),this._anim.onfinish=()=>{e.remove(),s&&typeof this.settings.onHide=="function"&&this.settings.onHide(this,e)}}},i)}close(){this.hide(!0)}destroy(){clearTimeout(this._hoverTimer),clearTimeout(this._showTimer),clearTimeout(this._hideTimer),this._ac.abort(),this._openAc?.abort(),this._fetchAc?.abort(),this._anim?.cancel(),this._bubble?.remove(),this._bubble=null,l===this&&(l=null),this.element.classList.remove("stt-style"),this._title!==null&&this.element.setAttribute("title",this._title),c.delete(this.element)}update(t,e){return e!==void 0?(this.settings[t]=e,this):this.settings[t]}_resolveTitle(){return this.settings.titleContent||this.element.getAttribute("data-stt-title")||""}async _resolveContent(){let t=this.settings,e;if(t.fetchContentUrl)if(this._fetchCache!==null)e=this._fetchCache;else{this._fetchAc?.abort(),this._fetchAc=new AbortController;let i=await fetch(t.fetchContentUrl,{signal:this._fetchAc.signal});if(!i.ok)throw new Error(`Stt fetch failed: ${i.status}`);e=await i.text(),t.fetchContentBuffer>0&&(this._fetchCache=e,setTimeout(()=>{this._fetchCache=null},t.fetchContentBuffer))}else t.contentElementId?e=document.getElementById(t.contentElementId)?.textContent??"":t.content!==null?e=t.content:t.useTitle?e=this._title??"":e=this.element.getAttribute("data-stt")??"";return typeof t.templateEngineFunc=="function"&&(e=t.templateEngineFunc(e,this)),e}_reposition(){let t=this._bubble;if(!t)return;let e=t.querySelector(".stt-arrow"),i=this.element.getBoundingClientRect(),s=t.getBoundingClientRect(),h=10,o=i.left+window.scrollX+i.width/2-s.width/2+this.settings.offsetX,r=i.top+window.scrollY-s.height-h-this.settings.absoluteY,_=!!this._resolveTitle()?"var(--stt-title-bgcolor)":"var(--stt-bgcolor)";e.style.marginLeft="-7px",r<window.scrollY?(r=i.bottom+window.scrollY+h+this.settings.absoluteY,t.style.setProperty("--stt-arrow-color",_),t.classList.remove("top"),t.classList.add("bottom")):(t.style.setProperty("--stt-arrow-color","var(--stt-bgcolor)"),t.classList.remove("bottom"),t.classList.add("top"));let d=document.documentElement.clientWidth;if(o<0)e.style.marginLeft=`${o-7}px`,o=10;else if(o+s.width>d){let m=d-(o+s.width);e.style.marginLeft=`${-m-7}px`,o+=m-10}t.style.left=`${o}px`,t.style.top=`${r}px`}},P=a;return T(A);})();
+    var Stt=(()=>{var u=Object.defineProperty;var _=Object.getOwnPropertyDescriptor;var g=Object.getOwnPropertyNames;var p=Object.prototype.hasOwnProperty;var v=(n,t)=>{for(var e in t)u(n,e,{get:t[e],enumerable:!0})},w=(n,t,e,i)=>{if(t&&typeof t=="object"||typeof t=="function")for(let s of g(t))!p.call(n,s)&&s!==e&&u(n,s,{get:()=>t[s],enumerable:!(i=_(t,s))||i.enumerable});return n};var T=n=>w(u({},"__esModule",{value:!0}),n);var A={};v(A,{Stt:()=>a,default:()=>P});var y={background:null,titleBackground:null,titleContent:"",width:"auto",offsetX:0,absoluteY:0,bubbleClassName:null,content:null,fetchContentUrl:null,fetchContentBuffer:0,contentElementId:null,contentHandler:null,useTitle:!1,onBeforeShow:null,onShow:null,onHide:null,trigger:"hover"},c=new WeakMap,l=null;function E(n){if(!n||!n.startsWith("{"))return null;try{let t=JSON.parse(n);return t&&typeof t=="object"?t:null}catch{return null}}function f(n){return typeof n=="string"?document.querySelector(n):n}var a=class n{constructor(t,e={}){let i=f(t);if(!i)throw new Error("Stt: target element not found.");let s=c.get(i);if(s)return s;this.element=i,this.settings={...y,...e,...E(i.getAttribute("data-stt"))},this._title=i.getAttribute("title"),this.mode="hide",this._ctxMenuOpen=!1,this._ac=new AbortController,this._openAc=null,this._fetchAc=null,this._fetchCache=null,this._hoverTimer=null,this._showTimer=null,this._hideTimer=null,this._anim=null,this._bubble=null,c.set(i,this),this._init()}static getInstance(t){let e=f(t);return e&&c.get(e)||null}static init(t,e={}){let i=typeof t=="string"?document.querySelectorAll(t):t instanceof Element?[t]:t;return Array.from(i,s=>new n(s,e))}_init(){let t=this.element,{signal:e}=this._ac;t.classList.add("stt"),this._title!==null&&t.removeAttribute("title"),this.settings.trigger==="hover"&&(t.addEventListener("mouseenter",i=>{i.ctrlKey||i.altKey||(clearTimeout(this._hoverTimer),this._hoverTimer=setTimeout(()=>this.show(),150))},{signal:e}),t.addEventListener("mouseleave",()=>{clearTimeout(this._hoverTimer),this._hoverTimer=setTimeout(()=>this.hide(),150)},{signal:e}),t.matches(":hover")&&this.show())}_getBubble(){if(this._bubble)return this._bubble;let t=document.createElement("div");t.classList.add("stt-bubble");let e=this.settings.bubbleClassName;e&&t.classList.add(e),t.innerHTML='<div class="stt-title"></div><div class="stt-content"></div><div class="stt-arrow"></div>';let{signal:i}=this._ac;return this.settings.trigger==="hover"&&(t.addEventListener("mouseenter",()=>{this.mode="tooltipHover",clearTimeout(this._hoverTimer),clearTimeout(this._hideTimer)},{signal:i}),t.addEventListener("mouseleave",()=>{this.mode="show",clearTimeout(this._hoverTimer),this._hoverTimer=setTimeout(()=>this.hide(),150)},{signal:i}),t.addEventListener("contextmenu",()=>{this._ctxMenuOpen=!0,document.addEventListener("mouseover",s=>{t.contains(s.target)||(this._ctxMenuOpen=!1,this.mode="show",this.hide())},{signal:this._openAc?.signal})},{signal:i})),this._bubble=t,t}async show(){l&&l!==this&&l.hide(!0),l=this;let t=this._getBubble();typeof this.settings.onBeforeShow=="function"&&this.settings.onBeforeShow(this,t);let{background:e,titleBackground:i,width:s}=this.settings;e?t.style.setProperty("--stt-bgcolor",e):t.style.removeProperty("--stt-bgcolor"),i?t.style.setProperty("--stt-title-bgcolor",i):t.style.removeProperty("--stt-title-bgcolor"),t.style.width=typeof s=="number"?`${s}px`:s||"200px",this.mode="show";let h=await this._resolveContent();this.mode!=="hide"&&(t.querySelector(".stt-content").innerHTML=h??"",t.querySelector(".stt-title").innerHTML=this._resolveTitle()??"",this._openAc?.abort(),this._openAc=new AbortController,window.addEventListener("resize",()=>this._reposition(),{signal:this._openAc.signal}),clearTimeout(this._showTimer),clearTimeout(this._hideTimer),this._showTimer=setTimeout(()=>{if(this.mode==="hide")return;this._anim?.cancel(),t.style.visibility="hidden",document.body.append(t),this._reposition(),t.style.visibility="";let o=new ResizeObserver(()=>{t.isConnected&&this._reposition()});o.observe(t),this._openAc?.signal.addEventListener("abort",()=>o.disconnect(),{once:!0}),this._anim=t.animate([{opacity:0},{opacity:1}],{duration:200,easing:"ease-out"}),this._anim.onfinish=()=>{typeof this.settings.onShow=="function"&&this.settings.onShow(this,t)},this.settings.trigger==="manual"&&setTimeout(()=>{document.addEventListener("click",r=>{!t.contains(r.target)&&!this.element.contains(r.target)&&this.hide(!0)},{signal:this._openAc?.signal})},0)},200))}hide(t=!1){clearTimeout(this._showTimer),clearTimeout(this._hideTimer),this._fetchAc?.abort();let e=this._bubble,i=t?0:50;this._hideTimer=setTimeout(()=>{if(!t&&(this.mode==="tooltipHover"||this._ctxMenuOpen))return;let s=this.mode==="show";if(this.mode="hide",this._openAc?.abort(),this._openAc=null,l===this&&(l=null),!(!e||!e.isConnected)){if(this._anim?.cancel(),t){e.remove(),s&&typeof this.settings.onHide=="function"&&this.settings.onHide(this,e);return}this._anim=e.animate([{opacity:1},{opacity:0}],{duration:200,easing:"ease-in"}),this._anim.onfinish=()=>{e.remove(),s&&typeof this.settings.onHide=="function"&&this.settings.onHide(this,e)}}},i)}close(){this.hide(!0)}destroy(){clearTimeout(this._hoverTimer),clearTimeout(this._showTimer),clearTimeout(this._hideTimer),this._ac.abort(),this._openAc?.abort(),this._fetchAc?.abort(),this._anim?.cancel(),this._bubble?.remove(),this._bubble=null,l===this&&(l=null),this.element.classList.remove("stt"),this._title!==null&&this.element.setAttribute("title",this._title),c.delete(this.element)}update(t,e){return e!==void 0?(this.settings[t]=e,this):this.settings[t]}_resolveTitle(){return this.settings.titleContent||this.element.getAttribute("data-stt-title")||""}async _resolveContent(){let t=this.settings,e;if(t.fetchContentUrl)if(this._fetchCache!==null)e=this._fetchCache;else{this._fetchAc?.abort(),this._fetchAc=new AbortController;let i=await fetch(t.fetchContentUrl,{signal:this._fetchAc.signal});if(!i.ok)throw new Error(`Stt fetch failed: ${i.status}`);e=await i.text(),this._fetchCache=e,t.fetchContentBuffer>0&&setTimeout(()=>{this._fetchCache=null},t.fetchContentBuffer)}else t.contentElementId?e=document.getElementById(t.contentElementId)?.textContent??"":t.content!==null?e=t.content:t.useTitle?e=this._title??"":e=this.element.getAttribute("data-stt")??"";return typeof t.contentHandler=="function"&&(e=t.contentHandler(e,this)),e}_reposition(){let t=this._bubble;if(!t)return;let e=t.querySelector(".stt-arrow"),i=this.element.getBoundingClientRect(),s=t.getBoundingClientRect(),h=10,o=i.left+window.scrollX+i.width/2-s.width/2+this.settings.offsetX,r=i.top+window.scrollY-s.height-h-this.settings.absoluteY,b=!!this._resolveTitle()?"var(--stt-title-bgcolor)":"var(--stt-bgcolor)";e.style.marginLeft="-7px",r<window.scrollY?(r=i.bottom+window.scrollY+h+this.settings.absoluteY,t.style.setProperty("--stt-arrow-color",b),t.classList.remove("top"),t.classList.add("bottom")):(t.style.setProperty("--stt-arrow-color","var(--stt-bgcolor)"),t.classList.remove("bottom"),t.classList.add("top"));let d=document.documentElement.clientWidth;if(o<0)e.style.marginLeft=`${o-7}px`,o=10;else if(o+s.width>d){let m=d-(o+s.width);e.style.marginLeft=`${-m-7}px`,o+=m-10}t.style.left=`${o}px`,t.style.top=`${r}px`}},P=a;return T(A);})();
     if (Stt && Stt.default) ("undefined" != typeof unsafeWindow && unsafeWindow && unsafeWindow !== window ? unsafeWindow : window).Stt = Stt.default;
 
     this.bindTooltipsToElements();
@@ -90,7 +96,8 @@ const TooltipHelper = {
       selector: ".tag-type-1 a, a.dtext-wiki-link.tag-type-1, a.dtext-artist-id-link",
       options: {
         width: 360,
-        fetchContentBuffer: 15e3,
+        fetchContentBuffer: 30e3,
+        bubbleClassName: "stt-artist-info",
         onBeforeShow: instance => {
           const url = new URL(instance.element.href);
           const artist = url.searchParams.get("name") || url.searchParams.get("tags");
@@ -104,30 +111,36 @@ const TooltipHelper = {
           }
           instance.destroy();
         },
-        templateEngineFunc: content => {
+        contentHandler: content => {
           const doc = new DOMParser().parseFromString(content, "text/html");
           const uid = doc.body.dataset.artistId;
-          const name = doc.querySelector("a.tag-type-1")?.innerText?.replace(/ /g, "_");
+          const name = doc.querySelector("a.tag-type-1")?.innerText?.replaceAll(" ", "_");
           const count = doc.querySelector("div#a-show span.post-count")?.innerText;
           let p = `<p><a target="_blank" href="/artists/${uid}/edit">Edit</a>`;
           if (uid === "null") p = `<p><a target="_blank" href="/artists/new?artist%5Bname%5D=${name}">Create New</a>`;
-          p += `&nbsp;|&nbsp;<a target="_blank" href="/post_versions?search%5Bchanged_tags%5D=${name}">Post Changes</a>&nbsp;|&nbsp;<a target="_blank" href="/reports/posts?search%5Bfrom%5D=2005-05-23&search%5Bgroup%5D=uploader&search%5Bgroup_limit%5D=200&search%5Bmode%5D=table&search%5Btags%5D=${name}">Uploaders</a><span>`;
+          p += `&nbsp;|&nbsp;<a target="_blank" href="/post_versions?search%5Bchanged_tags%5D=${name}">Post Changes</a>&nbsp;|&nbsp;<a target="_blank" href="/reports/posts?search%5Bfrom%5D=2005-05-23&search%5Bgroup%5D=uploader&search%5Bgroup_limit%5D=200&search%5Bmode%5D=table&search%5Btags%5D=${name}">Uploaders</a>&nbsp;<span>`;
           if (count) p += `<a target="_blank" class="inactive-link" href="/posts?tags=status%3Aany+${name}">${count}</a>`;
-          if (uid !== "null") p += `,&nbsp;<a target="_blank" class="inactive-link" href="/artist_versions?search%5Bartist_id%5D=${uid}">0</a></span>`;
+          if (uid !== "null") p += `,&nbsp;<a target="_blank" class="inactive-link" title="Artist versions" href="/artist_versions?search%5Bartist_id%5D=${uid}">0</a></span>`;
           p += "</p>";
           const ul = doc.querySelector("div#a-show > *:not(.artist-wiki):not(.recent-posts) ul:not(#blacklist-list)");
           if (ul) {
             ul.classList.add("thin-scrollbar", "text-xs");
-            let lis = ul.children;
-            let activeCount = Array.prototype.filter.call(lis, li => !li.children[1].classList.contains("inactive-artist-url")).length;
-            ul.querySelectorAll("a").forEach(a => a.setAttribute("target", "_blank"));
-            return `<div class="artist-info">${ul.outerHTML}${p.replace(">0</a></span>", `>${activeCount}/${lis.length}</a></span>`)}</div>`;
+            const lis = ul.children;
+            let activeCount = 0;
+            for (const li of lis) {
+              li.classList.add("truncate");
+              [...li.children].forEach((a, i) => {
+                a.setAttribute("target", "_blank");
+                if (i === 1 && a.classList.contains("inactive-artist-url")) activeCount++;
+              });
+            }
+            return `${ul.outerHTML}${p.replace(">0</a></span>", `>${activeCount}/${lis.length}</a></span>`)}`;
           } else if (!name) {
             const p = doc.querySelector("div#page>p").textContent;
-            return `<div class="artist-info"><p class="m-0 py-1 text-sm" style="text-align:center"><i>${p}</i></p></div>`;
+            return `<p class="m-0 py-1 text-sm" style="text-align:center"><i>${p}</i></p>`;
           } else {
             const text = uid === "null" ? "No artist entry yet" : "No URLs yet";
-            return `<div class="artist-info"><p class="m-0 py-1 text-sm"><i>${text}</i></p>${p}</div>`;
+            return `<p class="m-0 py-1 text-sm"><i>${text}</i></p>${p}`;
           }
         }
       }
@@ -135,26 +148,15 @@ const TooltipHelper = {
     {
       selector: "a.dtext-media-asset-id-link",
       options: {
-        width: "auto",
-        fetchContentBuffer: 15e3,
-        onBeforeShow(instance, tooltip) {
+        bubbleClassName: "stt-asset-preview",
+        onBeforeShow(instance) {
           const assetId = instance.element.innerText.split("#")?.[1];
           if (assetId && /^\d+$/.test(assetId)) {
-            tooltip.style.minWidth = "max-content";
-            Object.assign(tooltip.querySelector(".stt-title").style, {
-              padding: "0 1rem",
-              display: "flex",
-              flexDirection: "row",
-              justifyContent: "center",
-              alignItems: "center",
-              gap: ".2rem",
-              height: "1.3rem"
-            });
             return instance.update("fetchContentUrl", `/media_assets/${assetId}.json?only=md5,file_ext,file_size,image_width,image_height,duration,variants,post[id]`);
           }
           instance.destroy();
         },
-        templateEngineFunc: (content, instance) => {
+        contentHandler: (content, instance) => {
           let { md5, file_ext, file_size, image_width, image_height, duration, variants, post, error, message } = JSON.parse(content);
           file_size = Booru.numberToHumanSize(file_size);
           duration = duration ? ` (${Booru.secondsToClock(duration)})` : "";
@@ -175,8 +177,9 @@ const TooltipHelper = {
           instance.update("titleContent", title);
           if (!md5) return `<p class="m-0 py-1 text-sm"><i>${message || "Image unavailable."}</i></p>`;
           else {
-            const { url, height } = variants.filter(s => s.type.startsWith(String(ASSET_PREVIEW_SIZE)))[0];
-            return `<div class="stt-preview-container"><img style="height:${Math.min(DISPLAY_IMAGE_HEIGHT, height)}px" src="${url}"></div>`;
+            const size = [180, 360, 720].find(i => i >= ASSET_DISPLAY_SIZE) || 720;
+            const { url } = variants.filter(s => s.type.startsWith(String(size)))[0];
+            return `<div class="stt-asset-container"><img src="${url}"></div>`;
           }
         }
       }
@@ -187,12 +190,11 @@ const TooltipHelper = {
     Booru.isMobile && this.clickFixer(container);
   },
   hookDtextPreview() {
-    const fn = Danbooru.DTextEditor.prototype.html,
+    const fn = Danbooru.DTextEditor.prototype.renderHtml,
       that = this;
-    Danbooru.DTextEditor.prototype.html = async function () {
-      const html = await fn.apply(this, arguments);
-      setTimeout(() => that.bindTooltipsToElements(arguments[3]));
-      return html;
+    Danbooru.DTextEditor.prototype.renderHtml = async function () {
+      await fn.apply(this, arguments);
+      this.previewMode && setTimeout(() => that.bindTooltipsToElements(arguments[3]));
     };
   },
   initFavgroupCountTooltip() {
@@ -213,9 +215,9 @@ const TooltipHelper = {
           Stt.init("li#post-info-favgroups > a", {
             width: "auto",
             content: json,
-            fetchContentBuffer: 15e3,
-            templateEngineFunc: content => {
-              let html = '<table class="stt-table stt-favgroup-table text-xs"><thead><tr><th>Group</th><th>User</th></tr></thead><tbody>';
+            bubbleClassName: "stt-favgroup",
+            contentHandler: content => {
+              let html = '<table class="stt-table text-xs"><thead><tr><th>Group</th><th>User</th></tr></thead><tbody>';
               for (let {
                 id,
                 name,
@@ -227,17 +229,17 @@ const TooltipHelper = {
               return html;
             }
           });
-          Booru.isMobile && this.clickFixer(document, "li#post-info-favgroups");
+          Booru.isMobile && this.clickFixer(document, "li#post-info-favgroups>a");
         }
       });
   },
-  clickFixer(container, selector = ":is(.post-score>a,.post-favcount>a,a.stt-style):not(.click-fixed)") {
+  clickFixer(container, selector = ":is(.post-score>a,.post-favcount>a,a.stt):not(.click-fixed)") {
     container.querySelectorAll(selector).forEach(el => {
       el.addEventListener("click", e => {
-        if (!el.dataset.focused) {
+        if (!el.dataset.clicked) {
           e.preventDefault();
-          el.dataset.focused = "1";
-          el.addEventListener("blur", () => delete el.dataset.focused, { once: true });
+          el.dataset.clicked = "1";
+          el.addEventListener("blur", () => delete el.dataset.clicked, { once: true });
         }
       });
       el.classList.add("click-fixed");
@@ -777,14 +779,14 @@ const TagDiffView = (() => {
   };
 
   TDV.loadTooltip = function () {
-    Stt.init("div.categorized-tag-list li.tag-diff-view:not(.stt-style)", {
-      width: "auto",
+    Stt.init("div.categorized-tag-list li.tag-diff-view:not(.stt)", {
       offsetX: 80,
       absoluteY: -10,
       trigger: "manual",
-      templateEngineFunc: (_, instance) => {
+      bubbleClassName: "stt-tdv",
+      contentHandler: (_, instance) => {
         const tag = instance.element.dataset.tagName;
-        let html = '<table class="text-xs stt-table stt-tdv"><thead>';
+        let html = '<table class="text-xs stt-table"><thead>';
         switch (tag) {
           case "parent":
             html += "<tr><th>Ver</th><th>Updater</th><th>Parent</th></tr></thead><tbody>";
@@ -829,7 +831,7 @@ const TagDiffView = (() => {
         return html;
       },
       onShow: (instance, tooltip) => {
-        tooltip.querySelector(".stt-tdv>tbody").addEventListener("click", async e => {
+        tooltip.querySelector("tbody").addEventListener("click", async e => {
           const el = e.target;
           const tBody = e.currentTarget;
           if (el.tagName === "A") return;
@@ -850,7 +852,7 @@ const TagDiffView = (() => {
         }
       },
       onHide: (_, tooltip) => {
-        const tBody = tooltip.querySelector(".stt-tdv>tbody");
+        const tBody = tooltip.querySelector("tbody");
         tBody && this.resetHighlightedVersion(tBody, tBody.dataset.lastSelected);
       }
     });

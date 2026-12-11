@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name           Banned Posts Helper
 // @author         Sibyl
-// @version        0.97
+// @version        0.98
 // @icon           https://cdn.jsdelivr.net/gh/notsibyl/danbooru@main/danbooru.svg
 // @namespace      https://danbooru.donmai.us/forum_posts?search[creator_id]=817128&search[topic_id]=8502
 // @homepageURL    https://github.com/notsibyl/danbooru
@@ -394,48 +394,23 @@ const BannedPostsHelper = {
     }
     if (thumbnailInfo && !thumbnailInfo.error) this.thumbnailInfo = thumbnailInfo;
   },
-  parseMedia({ md5, duration, file_ext, pixel_hash, variants, image_width: w, image_height: h }, metaTags = "", previewSize = this.postPreviewSize) {
+  buildAsset(file_ext, previewSize = this.postPreviewSize) {
     const isFlash = file_ext === "swf";
-    const hasMd5 = !!md5 || isFlash || (duration && file_ext !== "zip");
     const res = this.postPreviewSizeMap[previewSize];
-    const generateUrl = (type, md5, ext) => `https://cdn.donmai.us/${type}/${md5.slice(0, 2)}/${md5.slice(2, 4)}/${md5}.${ext}`;
-
     const asset = {};
     if (!isFlash) {
       const res2x = res === "180x180" ? "360x360" : res === "360x360" ? "720x720" : null;
-      if (hasMd5) {
-        const ext = res === "720x720" ? "webp" : "jpg";
-        const longestEdge = Math.max(w, h);
-        if (longestEdge <= Number(res.slice(0, 3))) Object.assign(asset, { width: w, height: h });
-        else {
-          const scale = previewSize / longestEdge;
-          Object.assign(asset, { width: Math.floor(w * scale), height: Math.floor(h * scale) });
-        }
-        asset.url = generateUrl(res, md5 || pixel_hash, ext);
-        if (res !== "720x720") {
-          const ext2x = res === "360x360" ? "webp" : "jpg";
-          asset.srcset = `${asset.url} 1x, ${generateUrl(res2x, md5 || pixel_hash, ext2x)} 2x`;
-          asset.srcsetType = ext2x === "webp" ? "image/webp" : "image/jpeg";
-        }
-      } else {
-        const samples = variants || this.thumbnailInfo.variants;
-        let var1, var2;
-        samples.forEach(v => {
-          if (v.type === res) var1 = v;
-          if (v.type === res2x) var2 = v;
-        });
-        Object.assign(asset, var1);
-        asset.srcset = `${var1.url} 1x, ${var2.url} 2x`;
-        asset.srcsetType = var2.file_ext === "webp" ? "image/webp" : "image/jpeg";
-      }
+      const samples = this.thumbnailInfo.variants;
+      let var1, var2;
+      samples.forEach(v => {
+        if (v.type === res) var1 = v;
+        if (v.type === res2x) var2 = v;
+      });
+      Object.assign(asset, var1);
+      asset.srcset = `${var1.url} 1x, ${var2.url} 2x`;
+      asset.srcsetType = var2.file_ext === "webp" ? "image/webp" : "image/jpeg";
     }
-    if (hasMd5) asset.orig = generateUrl("original", md5 || pixel_hash, file_ext);
-    return {
-      isFlash,
-      asset,
-      hasSound: /\bsound\b/.test(metaTags),
-      duration: duration ? Booru.secondsToClock(duration) : null
-    };
+    return asset;
   },
   buildPreview(
     { id, uploader_id, score, rating, tag_string, is_pending, is_flagged, is_deleted, has_children, has_visible_children, parent_id, media_asset, source },
@@ -468,13 +443,13 @@ const BannedPostsHelper = {
     let href = `/posts/${id}`;
     if (type === 1 && query) href += `?q=${query}`;
     const a = Utils.createElement("a", { classList: "post-preview-link", href, draggable: false });
-    const { asset, hasSound, duration, isFlash } = this.parseMedia(media_asset, tag_string, previewSize);
-    if (duration) {
+    const asset = this.buildAsset(media_asset.file_ext, previewSize);
+    if (media_asset.duration) {
       const div = Utils.createElement("div", { classList: "post-animation-icon absolute top-0.5 left-0.5 p-0.5 m-0.5 leading-none rounded text-xs font-arial font-bold" });
-      const span = Utils.createElement("span", { classList: "post-duration align-middle", textContent: duration });
+      const span = Utils.createElement("span", { classList: "post-duration align-middle", textContent: Booru.secondsToClock(media_asset.duration) });
       div.append(span);
       a.append(div);
-      if (hasSound)
+      if (/\bsound\b/.test(tag_string))
         div.insertAdjacentHTML(
           "beforeend",
           `<svg class="icon svg-icon volume-high-icon h-3 mx-0.5" viewBox="0 0 640 512"><use fill="currentColor" href="${Booru.iconUri}#volume-high"></use></svg>`
@@ -484,7 +459,7 @@ const BannedPostsHelper = {
     if (asset.srcset) picture.append(Utils.createElement("source", { type: asset.srcsetType, srcset: asset.srcset }));
     const title = `${tag_string} rating:${rating} score:${score}`;
     const property = { classList: "post-preview-image", src: "/images/flash-preview.png", alt: `post #${id}`, draggable: "false" };
-    if (isFlash) {
+    if (media_asset.file_ext === "swf") {
       property.title = title;
     } else
       Object.assign(property, {
@@ -875,9 +850,9 @@ const HandlePostShowPage = {
         `<div id="subnav-menu" class="flex flex-wrap items-center px-5 sm:p-2"><a id="subnav-listing" class="py-1.5 px-3" href="/posts">Listing</a> <a id="subnav-upload" class="py-1.5 px-3" href="/uploads/new">Upload</a> <a id="subnav-hot" class="py-1.5 px-3" href="/posts?d=1&tags=order%3Arank">Hot</a> <a id="subnav-favorites" class="py-1.5 px-3" href="/posts?tags=ordfav%3A${name}">Favorites</a> <a id="subnav-fav-groups" class="py-1.5 px-3" href="/favorite_groups?search%5Bcreator_name%5D=${name}">Fav groups</a> <a id="subnav-saved-searches" class="py-1.5 px-3" href="/posts?tags=search%3Aall">Saved searches</a> <a id="subnav-changes" class="py-1.5 px-3" href="/post_versions">Changes</a> <a id="subnav-help" class="py-1.5 px-3" href="/wiki_pages/help:posts">Help</a></div>`
       );
   },
-  patchSidebarInfoSection({ source, fav_count, media_asset }, { favCount, sizeLine, tooltipSize, sourceLine }) {
+  patchSidebarInfoSection({ source, fav_count, media_asset: { file_ext } }, { favCount, sizeLine, tooltipSize, sourceLine }) {
     favCount.textContent = fav_count;
-    const { asset } = BannedPostsHelper.parseMedia(media_asset);
+    const asset = BannedPostsHelper.buildAsset(file_ext);
     const [size, res] = tooltipSize.textContent.split(", ");
     sizeLine.append(
       asset.orig ? Utils.createElement("a", { href: asset.orig, textContent: size }) : size,
@@ -1372,9 +1347,9 @@ const HandlePostIndexPage = {
   async fetchAllPosts(postContainer) {
     let showDeleted = Danbooru.CurrentUser.data("show-deleted-posts");
     if (!showDeleted) {
-    showDeleted =
-      this.tokenizedTags.some(t => t.name === "status" && !t.negated && /^deleted|any|all$/.test(t.value)) ||
-      this.tokenizedTags.some(t => t.name === "status" && t.negated && t.value === "deleted");
+      showDeleted =
+        this.tokenizedTags.some(t => t.name === "status" && !t.negated && /^deleted|any|all$/.test(t.value)) ||
+        this.tokenizedTags.some(t => t.name === "status" && t.negated && t.value === "deleted");
     }
     try {
       const response = await fetch("/posts.json?" + Booru.searchParams.toString());

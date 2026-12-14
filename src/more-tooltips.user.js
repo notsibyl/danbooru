@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name          More Tooltips
 // @author        Sibyl
-// @version       2.95
+// @version       2.96
 // @icon          https://cdn.jsdelivr.net/gh/notsibyl/danbooru@main/danbooru.svg
 // @namespace     https://danbooru.donmai.us/forum_posts?search[creator_id]=817128&search[topic_id]=8502
 // @homepageURL   https://github.com/notsibyl/danbooru
@@ -131,7 +131,7 @@ const TooltipHelper = {
               li.classList.add("truncate");
               [...li.children].forEach((a, i) => {
                 a.setAttribute("target", "_blank");
-                if (i === 1 && a.classList.contains("inactive-artist-url")) activeCount++;
+                if (i === 1 && !a.classList.contains("inactive-artist-url")) activeCount++;
               });
             }
             return `${ul.outerHTML}${p.replace(">0</a></span>", `>${activeCount}/${lis.length}</a></span>`)}`;

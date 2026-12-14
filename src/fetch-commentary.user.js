@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name        Fetch Commentary
 // @author      Sibyl
-// @version     0.3
+// @version     0.4
 // @icon        https://cdn.jsdelivr.net/gh/notsibyl/danbooru@main/danbooru.svg
 // @namespace   https://danbooru.donmai.us/forum_posts?search[creator_id]=817128&search[topic_id]=8502
 // @homepageURL https://github.com/notsibyl/danbooru
@@ -19,6 +19,12 @@ const apiProviders = {
   AIBooru: "https://aibooru.online"
   // You can add commentary fetch API providers here
   // Localbooru: "http://localhost:3000"
+};
+
+const apiCredentials = {
+  // Commit #28642be: sources: make /source page login only.
+  // Add the account name and API key for providers that require authentication.
+  // Cosbooru: { login: "username", apiKey: "your-api-key" }
 };
 
 const createElement = (tag, props = {}) => {
@@ -46,22 +52,39 @@ const GM_fetch = (url, options = {}) => {
 };
 
 const FC = {
-  currentProviderOrigin: "",
+  currentProvider: "",
+  providerOrigin(provider = this.currentProvider || "Default") {
+    const origin = apiProviders[provider];
+    if (origin === undefined) throw new Error(`Unknown API provider: ${provider}.`);
+    return origin || window.location.origin;
+  },
+  authHeaders(provider) {
+    const credentials = apiCredentials[provider];
+    if (!credentials || (!credentials.login && !credentials.apiKey)) return {};
+    const { login, apiKey } = credentials;
+    if (!login || !apiKey) throw new Error(`Both login and API key are required for ${provider}.`);
+    return { Authorization: `Basic ${btoa(`${login}:${apiKey}`)}` };
+  },
   addMenu() {
     const typeSelect = document.getElementById("commentary_source_type");
     const select = createElement("select");
-    for (let op in apiProviders) select.add(new Option(op, apiProviders[op]));
+    for (let op in apiProviders) select.add(new Option(op, op));
     select.selectedIndex = 0;
     typeSelect.after("  via  ", select);
     typeSelect.value === "Post" && select.classList.add("hidden");
     $(typeSelect).change(() => select.classList.toggle("hidden"));
-    $(select).change(e => (this.currentProviderOrigin = e.target.value));
+    $(select).change(e => (this.currentProvider = e.target.value));
   },
   replaceFunction() {
-    Danbooru.ArtistCommentary.from_source = async (source, origin, ref) => {
-      let url = `${origin || this.currentProviderOrigin}/source.json?url=${encodeURIComponent(source)}`;
-      if (ref) url += "&ref=" + ref;
-      const response = await GM_fetch(url, { responseType: "json" });
+    Danbooru.ArtistCommentary.from_source = async (source, provider, ref) => {
+      const providerName = provider || this.currentProvider || "Default";
+      const origin = this.providerOrigin(providerName);
+      let url = `${origin}/source.json?url=${encodeURIComponent(source)}`;
+      if (ref) url += "&ref=" + encodeURIComponent(ref);
+      const response = await GM_fetch(url, {
+        responseType: "json",
+        headers: this.authHeaders(providerName)
+      });
       const data = response.response?.artist_commentary;
       return {
         original_title: data?.dtext_title || "",
@@ -86,14 +109,21 @@ const FC = {
       $(".source-data").addClass("loading");
       try {
         if (this.fetchCommentaryOnly) {
-          const resp = await Danbooru.ArtistCommentary.from_source(sourceUrl, e.target.dataset.origin, ref);
+          const resp = await Danbooru.ArtistCommentary.from_source(sourceUrl, e.target.dataset.provider, ref);
           console.log(resp);
           $("#post_artist_commentary_original_title").val(resp.original_title);
           $(".post_artist_commentary_original_description .dtext-editor").get(0).editor.dtext = resp.original_description;
         } else {
-          let url = `${this.currentProviderOrigin}/source.js?url=${encodeURIComponent(sourceUrl)}`;
-          if (ref) url += "&ref=" + ref;
-          const resp = await GM_fetch(url, { headers: { "X-Requested-With": "XMLHttpRequest" } });
+          const providerName = e.target.dataset.provider || this.currentProvider || "Default";
+          const origin = this.providerOrigin(providerName);
+          let url = `${origin}/source.js?url=${encodeURIComponent(sourceUrl)}`;
+          if (ref) url += "&ref=" + encodeURIComponent(ref);
+          const resp = await GM_fetch(url, {
+            headers: {
+              "X-Requested-With": "XMLHttpRequest",
+              ...this.authHeaders(providerName)
+            }
+          });
           console.log(resp.responseText);
           new Function(resp.responseText)();
         }
@@ -115,7 +145,7 @@ const FC = {
     let nodes = [];
     for (let i in apiProviders) {
       const span = createElement("span", { textContent: nodes.length > 0 ? " | " : "  [" });
-      const ap = createElement("a", { classList: "source-data-fetch-userjs", textContent: i, href: "#", dataset: { origin: apiProviders[i] } });
+      const ap = createElement("a", { classList: "source-data-fetch-userjs", textContent: i, href: "#", dataset: { provider: i } });
       nodes.push(span, ap);
     }
     a.after(...nodes, createElement("span", { textContent: "]" }));

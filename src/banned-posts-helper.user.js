@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name           Banned Posts Helper
 // @author         Sibyl
-// @version        0.99
+// @version        1.02
 // @icon           https://cdn.jsdelivr.net/gh/notsibyl/danbooru@main/danbooru.svg
 // @namespace      https://danbooru.donmai.us/forum_posts?search[creator_id]=817128&search[topic_id]=8502
 // @homepageURL    https://github.com/notsibyl/danbooru
@@ -657,7 +657,7 @@ const HandlePostShowPage = {
 
     const sidebarOptionSection = Utils.createElement("section", { id: "post-options" });
     sidebar.append(sidebarOptionSection);
-    sidebarOptionSection.innerHTML = `<h2>Options</h2><ul><li id="post-option-find-similar"><a ref="nofollow" href="/iqdb_queries?post_id=${Booru.postId}">Find similar</a><li id="post-option-add-to-favorites"><a id="add-to-favorites" data-shortcut="f" style="display: none;" data-remote="true" rel="nofollow" data-method="post" href="/favorites?post_id=${Booru.postId}">Favorite</a><li id="post-option-remove-from-favorites"><a id="remove-from-favorites" data-shortcut="shift+f" data-shortcut-when=":visible" style="display:none" data-remote="true" rel="nofollow" data-method="delete" href="/favorites/${Booru.postId}">Unfavorite</a><li id="post-option-add-to-pool"><a id="pool" data-shortcut="p" href="#">Add to pool</a><li id="post-option-add-commentary"><a id="add-commentary" data-shortcut="c" href="#">Add commentary</a></li><li id="post-option-add-fav-group"><a id="open-favgroup-dialog-link" data-shortcut="g" href="#">Add to fav group</a><li id="post-option-flag" style="display:none"><a data-remote="true" href="/post_flags/new?post_flag%5Bpost_id%5D=${Booru.postId}">Flag</a><li id="post-option-appeal" style="display:none"><a data-remote="true" href="/post_appeals/new?post_appeal%5Bpost_id%5D=${Booru.postId}">Appeal</a></ul>`;
+    sidebarOptionSection.innerHTML = `<h2>Options</h2><ul><li id="post-option-find-similar"><a ref="nofollow" href="/iqdb_queries?post_id=${Booru.postId}">Find similar</a><li id="post-option-add-to-favorites"><a id="add-to-favorites" data-shortcut="f" style="display: none;" data-remote="true" rel="nofollow" data-method="post" href="/favorites?post_id=${Booru.postId}">Favorite</a><li id="post-option-remove-from-favorites"><a id="remove-from-favorites" data-shortcut="shift+f" data-shortcut-when=":visible" style="display:none" data-remote="true" rel="nofollow" data-method="delete" href="/favorites/${Booru.postId}">Unfavorite</a><li id="post-option-add-to-pool"><a id="pool" data-shortcut="p" href="#">Add to pool</a><li id="post-option-add-fav-group"><a id="open-favgroup-dialog-link" data-shortcut="shift+g" href="#">Add to fav group</a><li id="post-option-flag" style="display:none"><a data-remote="true" href="/post_flags/new?post_flag%5Bpost_id%5D=${Booru.postId}">Flag</a><li id="post-option-appeal" style="display:none"><a data-remote="true" href="/post_appeals/new?post_appeal%5Bpost_id%5D=${Booru.postId}">Appeal</a></ul>`;
     result.optionSection = sidebarOptionSection;
 
     const sidebarHistorySection = Utils.createElement("section", { id: "post-history" });
@@ -1149,7 +1149,7 @@ const HandlePostShowPage = {
     const ratingHtml = r =>
       `<input class="radio_buttons required" required="required" type="radio" value="${r}" name="post[rating]" id="post_rating_${r}"${r === rating ? " checked" : ""}>`;
     const tagString = [tag_string_artist, tag_string_copyright, tag_string_character, tag_string_meta, tag_string_general].filter(Boolean).join("\n") + " ";
-    return `<section id="edit" style="display:none"><div class="source-data card-outlined p-4 mt-4 mb-4"><a class="source-data-fetch" href="/source">Fetch source data</a> <svg class="icon svg-icon spinner-icon animate-spin source-data-loading" viewBox="0 0 512 512"><use fill="currentColor" href="${Booru.iconUri}#spinner"/></svg></div><form class="simple_form edit_post" id="form" autocomplete="off" novalidate action="/posts" accept-charset="UTF-8" method="post"><input type="hidden" name="upload_media_asset_id" value=""><input type="hidden" name="authenticity_token" value="${Danbooru.Utility.meta("csrf-token")}"><div class="input stacked-input hidden post_q"><input name="q" value="${Booru.searchParams.get("q") || ""}" class="hidden" type="hidden"></div><div class="input stacked-input radio_buttons required post_rating radio-button-group thin-x-scrollbar text-xs"><label class="radio_buttons required"><abbr title="required">*</abbr> Rating <a class="wiki-link inactive-link" target="_blank" href="/wiki_pages/howto:rate"><svg class="icon svg-icon help-icon" viewBox="0 0 512 512"><use fill="currentColor" href="${Booru.iconUri}#help"/></svg></a></label><input type="hidden" name="post[rating]"><span class="radio">${ratingHtml("e")}<label class="collection_radio_buttons" for="post_rating_e">Explicit</label></span><span class="radio">${ratingHtml("q")}<label class="collection_radio_buttons" for="post_rating_q">Questionable</label></span><span class="radio">${ratingHtml("s")}<label class="collection_radio_buttons" for="post_rating_s">Sensitive</label></span><span class="radio">${ratingHtml("g")}<label class="collection_radio_buttons" for="post_rating_g">General</label></span></div><div class="input stacked-input string optional post_parent_id"><label class="string optional" for="post_parent_id">Parent</label><input class="w-full max-w-360px string optional" name="post[parent_id]" id="post_parent_id"></div><div class="input stacked-input string optional post_source"><label class="string optional" for="post_source">Source</label><input class="w-full max-w-360px string optional" value="${source}" name="post[source]" id="post_source"></div><div class="input fixed-width-container"><div class="tag-editor" x-data="tagEditorComponent($root)" x-init="editor.initialize()"><div class="flex justify-between"><span class="inline-flex gap-1 items-center"><label for="post_tag_string">Tags</label> <a id="open-edit-dialog" data-shortcut="shift+e" href="#"><svg class="icon svg-icon external-link-icon text-xxs" viewBox="0 0 512 512"><use fill="currentColor" href="${Booru.iconUri}#external-link"/></svg></a></span><span class="tag-count text-muted text-sm" x-text="editor.tagCountText"></span></div><div class="input stacked-input text optional post_tag_string field_with_hint"><textarea class="text optional text-sm !max-h-40" data-autocomplete="tag-edit" data-shortcut="e" name="post[tag_string]" id="post_tag_string">${tagString}</textarea><span class="hint fineprint"><span class="desktop-only" data-mac-text="⌘Return to submit">Ctrl+Enter to submit</span></span></div></div></div><div class="input"><input type="submit" name="commit" value="Submit" class="button-primary" data-disable-with="Submit"></div><div id="related-tags-container" class="related-tags fixed-width-container flex flex-col gap-2" data-media-asset-id="${media_asset.id}"><div class="card p-2 h-fit space-y-1 general-related-tags-column hidden" x-data='{"collapsed":true}'><div class="related-tags-header flex items-center justify-between gap-2 pr-2 cursor-pointer select-none" x-on:click="collapsed = !collapsed; !collapsed && Danbooru.RelatedTag.update_related_tags($event)"><h6 class="inline-flex gap-1 items-center"><svg class="icon svg-icon spinner-icon animate-spin text-muted invisible" viewBox="0 0 512 512" x-cloak="true" x-bind:class="{ invisible: !$store.relatedTags.loading }"><use fill="currentColor" href="${Booru.iconUri}#spinner"/></svg> Related: <a class="related-tags-current-tag" x-on:click.stop="Danbooru.RelatedTag.update_related_tags($event)" href="javascript:void(0)"></a></h6><svg class="icon svg-icon chevron-down-icon link-color rotate-180" viewBox="0 0 448 512" x-cloak="true" x-show="collapsed"><use fill="currentColor" href="${Booru.iconUri}#chevron-down"/></svg> <svg class="icon svg-icon chevron-down-icon link-color" viewBox="0 0 448 512" x-cloak="true" x-show="!collapsed"><use fill="currentColor" href="${Booru.iconUri}#chevron-down"/></svg></div></div><div x-data='{"collapsed":false}' class="tag-column card p-2 h-fit space-y-1 translated-tags-related-tags-column hidden"></div><div x-data='{"collapsed":false}' class="tag-column card p-2 h-fit space-y-1 ai-tags-related-tags-column hidden hidden"></div><div x-data='{"collapsed":false}' class="tag-column card p-2 h-fit space-y-1 frequent-related-tags-column hidden"></div><div x-data='{"collapsed":false}' class="tag-column card p-2 h-fit space-y-1 recent-related-tags-column hidden"></div></div></form></section>`;
+    return `<section id="edit" style="display:none"><div class="source-data card-outlined p-4 mt-4 mb-4"><a class="source-data-fetch" href="/source">Fetch source data</a> <svg class="icon svg-icon spinner-icon animate-spin source-data-loading" viewBox="0 0 512 512"><use fill="currentColor" href="${Booru.iconUri}#spinner"/></svg></div><form class="simple_form edit_post" id="form" autocomplete="off" novalidate action="/posts" accept-charset="UTF-8" method="post"><input type="hidden" name="upload_media_asset_id" value=""><input type="hidden" name="authenticity_token" value="${Danbooru.Utility.meta("csrf-token")}"><div class="input stacked-input hidden post_q"><input name="q" value="${Booru.searchParams.get("q") || ""}" class="hidden" type="hidden"></div><div class="input stacked-input radio_buttons required post_rating radio-button-group thin-x-scrollbar text-xs"><label class="radio_buttons required"><abbr title="required">*</abbr> Rating <a class="wiki-link inactive-link" target="_blank" href="/wiki_pages/howto:rate"><svg class="icon svg-icon help-icon" viewBox="0 0 512 512"><use fill="currentColor" href="${Booru.iconUri}#help"/></svg></a></label><input type="hidden" name="post[rating]"><span class="radio">${ratingHtml("e")}<label class="collection_radio_buttons" for="post_rating_e">Explicit</label></span><span class="radio">${ratingHtml("q")}<label class="collection_radio_buttons" for="post_rating_q">Questionable</label></span><span class="radio">${ratingHtml("s")}<label class="collection_radio_buttons" for="post_rating_s">Sensitive</label></span><span class="radio">${ratingHtml("g")}<label class="collection_radio_buttons" for="post_rating_g">General</label></span></div><div class="input stacked-input string optional post_parent_id"><label class="string optional" for="post_parent_id">Parent</label><input class="w-full max-w-360px string optional" name="post[parent_id]" id="post_parent_id"></div><div class="input stacked-input string optional post_source"><label class="string optional" for="post_source">Source</label><input class="w-full max-w-360px string optional" value="${source}" name="post[source]" id="post_source"></div><div class="input fixed-width-container"><div class="tag-editor" x-data="tagEditorComponent($root)" x-init="editor.initialize()"><div class="flex justify-between"><span class="inline-flex gap-1 items-center"><label for="post_tag_string">Tags</label> <a id="open-edit-dialog" data-shortcut="shift+e" href="#"><svg class="icon svg-icon external-link-icon text-xxs" viewBox="0 0 512 512"><use fill="currentColor" href="${Booru.iconUri}#external-link"/></svg></a></span><span class="tag-count text-muted text-sm" x-text="editor.tagCountText"></span></div><div class="input stacked-input text optional post_tag_string field_with_hint"><textarea class="text optional text-sm !max-h-40" data-autocomplete="tag-edit" data-shortcut="e" name="post[tag_string]" id="post_tag_string">${tagString}</textarea><span class="hint fineprint"><span class="desktop-only" data-mac-text="⌘Return to submit">Ctrl+Enter to submit</span></span></div></div></div><div class="input"><input type="submit" name="commit" value="Submit" class="button-primary" data-disable-with="Submit" disabled></div><div id="related-tags-container" class="related-tags fixed-width-container flex flex-col gap-2" data-media-asset-id="${media_asset.id}"><div class="card p-2 h-fit space-y-1 general-related-tags-column hidden" x-data='{"collapsed":true}'><div class="related-tags-header flex items-center justify-between gap-2 pr-2 cursor-pointer select-none" x-on:click="collapsed = !collapsed; !collapsed && Danbooru.RelatedTag.update_related_tags($event)"><h6 class="inline-flex gap-1 items-center"><svg class="icon svg-icon spinner-icon animate-spin text-muted invisible" viewBox="0 0 512 512" x-cloak="true" x-bind:class="{ invisible: !$store.relatedTags.loading }"><use fill="currentColor" href="${Booru.iconUri}#spinner"/></svg> Related: <a class="related-tags-current-tag" x-on:click.stop="Danbooru.RelatedTag.update_related_tags($event)" href="javascript:void(0)"></a></h6><svg class="icon svg-icon chevron-down-icon link-color rotate-180" viewBox="0 0 448 512" x-cloak="true" x-show="collapsed"><use fill="currentColor" href="${Booru.iconUri}#chevron-down"/></svg> <svg class="icon svg-icon chevron-down-icon link-color" viewBox="0 0 448 512" x-cloak="true" x-show="!collapsed"><use fill="currentColor" href="${Booru.iconUri}#chevron-down"/></svg></div></div><div x-data='{"collapsed":false}' class="tag-column card p-2 h-fit space-y-1 translated-tags-related-tags-column hidden"></div><div x-data='{"collapsed":false}' class="tag-column card p-2 h-fit space-y-1 ai-tags-related-tags-column hidden hidden"></div><div x-data='{"collapsed":false}' class="tag-column card p-2 h-fit space-y-1 frequent-related-tags-column hidden"></div><div x-data='{"collapsed":false}' class="tag-column card p-2 h-fit space-y-1 recent-related-tags-column hidden"></div></div></form></section>`;
   },
   /* Phase III */
   fixDialog() {
@@ -1161,23 +1161,31 @@ const HandlePostShowPage = {
     $("#add-to-favgroup-dialog").dialog({
       autoOpen: false,
       width: 700,
-      buttons: {
-        Cancel: function () {
-          $(this).dialog("close");
-        }
-      }
+      modal: true
     });
+    $("#add-to-favgroup-dialog")
+      .dialog("widget")
+      .on("keydown.danbooru", null, "1 2 3 4 5 6 7 8 9 0", e => {
+        const number = e.shortcut === "0" ? 10 : e.shortcut;
+        $(`#add-to-favgroup-${number}`).get(0)?.click();
+        e.preventDefault();
+      });
     $("#open-favgroup-dialog-link").on("click.danbooru", e => {
-      if ($(".add-to-favgroup").length === 1) {
-        let favgroup = $(".add-to-favgroup").get(0);
-        favgroup.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true }));
-      } else $("#add-to-favgroup-dialog").dialog("open");
+      $("#add-to-favgroup-dialog").dialog("open");
       e.preventDefault();
+    });
+    $("#add-to-favgroup-dialog .add-to-favgroup").on("click.danbooru", e => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault();
+      let favgroup_id = $(e.currentTarget).data("favgroup-id");
+      $.ajax({ type: "PUT", url: `/favorite_groups/${favgroup_id}/add_post.js`, data: { post_id: Booru.postId } }).done(script =>
+        $.globalEval(script, { nonce: Danbooru.Utility.meta("csp-nonce") })
+      );
     });
   },
   fixTagEditor({ source, media_asset }) {
-    let currentUpload;
-    let uploadToBooruUrl = /^https?:\/\//.test(source) ? `/uploads/new?url=${encodeURIComponent(source)}` : "/uploads/new";
+    /* let currentUpload;
+    let uploadToBooruUrl = /^https?:\/\//.test(source) ? `/uploads/new?url=${encodeURIComponent(source)}` : "/uploads/new"; */
     $("#post-sections li a").on("click.danbooru", async e => {
       e.preventDefault();
       if (e.target.hash === "#comments") {
@@ -1185,7 +1193,7 @@ const HandlePostShowPage = {
         $("#edit").hide();
         $("#recommended").hide();
       } else if (e.target.hash === "#edit") {
-        if (!currentUpload) {
+        /* if (!currentUpload) {
           Danbooru.Notice.info("Checking upload media asset...");
           const uploads = await $.get("/uploads.json", {
             only: "upload_media_assets[id,media_asset_id]",
@@ -1200,7 +1208,7 @@ const HandlePostShowPage = {
           }
         }
         const { id } = currentUpload.find(i => i.media_asset_id == media_asset.id);
-        $("#edit input[name='upload_media_asset_id']").val(id);
+        $("#edit input[name='upload_media_asset_id']").val(id); */
         $("#edit").show();
         $("#comments").hide();
         $("#post_tag_string").focus().selectEnd();

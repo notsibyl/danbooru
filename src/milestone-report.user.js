@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name        Milestone Report
 // @author      Sibyl
-// @version     0.5
+// @version     0.7
 // @icon        https://cdn.jsdelivr.net/gh/notsibyl/danbooru@main/danbooru.svg
 // @namespace   https://danbooru.donmai.us/forum_posts?search[creator_id]=817128&search[topic_id]=8502
 // @homepageURL https://github.com/notsibyl/danbooru
@@ -333,16 +333,16 @@ const milestoneReport = {
     return results;
   },
   init() {
-    const changesReport = document.querySelector('[href^="/post_versions"][href$="&search%5Bversion%5D=1&type=current"]');
-    if (changesReport) {
+    const editsByOthers = document.querySelector('[href*="search%5Bupdater_id_not%5D"]');
+    if (editsByOthers) {
       const userEl = document.querySelector("#a-show>div>h1>a[data-user-name]");
       this.userName = userEl.dataset.userName;
       this.userHtml = userEl.outerHTML;
       this.deleteCount = Number(document.querySelector(".user-statistics a[href^='/posts?tags=status%3Adeleted+user%3A']").textContent);
-      this.postCount = Number(changesReport.closest("td").querySelector("a[href^='/posts?tags=']").textContent);
+      this.postCount = Number(editsByOthers.closest("td").querySelector("a[href^='/posts?tags=']").textContent);
       this.createModal();
       const a = createElement("a", { href: "", textContent: "milestone report" });
-      changesReport.after(" | ", a);
+      editsByOthers.after(" | ", a);
       a.onclick = e => {
         e.preventDefault();
         this.showModal();

@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name        Source Report
 // @author      Sibyl
-// @version     1.29
+// @version     1.30
 // @icon        https://cdn.jsdelivr.net/gh/notsibyl/danbooru@main/danbooru.svg
 // @namespace   https://danbooru.donmai.us/forum_posts?search[creator_id]=817128&search[topic_id]=8502
 // @homepageURL https://github.com/notsibyl/danbooru
@@ -342,15 +342,15 @@ const sourceReport = {
     setTimeout(this.chartInstance.resize, 1000);
   },
   init() {
-    const changesReport = document.querySelector('[href^="/post_versions"][href$="&search%5Bversion%5D=1&type=current"]');
-    if (changesReport) {
+    const editsByOthers = document.querySelector('[href*="search%5Bupdater_id_not%5D"]');
+    if (editsByOthers) {
       sourceReport.createModal();
       const nameEl = document.querySelector("#a-show>div>h1>a[data-user-name]");
       this.userName = nameEl.dataset.userName;
       const level = nameEl.dataset.userLevel;
       this.userLevel = level > 49 ? "admin" : level > 39 ? "moderator" : level > 31 ? "builder" : level > 30 ? "platinum" : level > 29 ? "gold" : "member";
       const a = createElement("a", { href: "", textContent: "source report" });
-      changesReport.after(" | ", a);
+      editsByOthers.after(" | ", a);
       a.onclick = e => {
         e.preventDefault();
         this.showModal();

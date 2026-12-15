@@ -512,7 +512,7 @@ const TagDiffView = (() => {
   TDV.fetchVersionData = async function (lastVersion, lastVersionId) {
     // ⚠ For older posts, the version number may not increase monotonically with the version ID.
     let url =
-      "/post_versions.json?type=current&only=id,added_tags,removed_tags,version,updated_at,rating,rating_changed,parent_id,parent_changed,source,source_changed,updater[id,name,level_string,is_banned]&search[post_id]=" +
+      "/post_versions.json?only=id,added_tags,removed_tags,version,updated_at,rating,rating_changed,parent_id,parent_changed,source,source_changed,updater[id,name,level_string,is_banned]&search[post_id]=" +
       TDV.postId;
     if (lastVersionId) {
       url += "&limit=200&page=b" + lastVersionId;

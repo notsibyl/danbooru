@@ -12,6 +12,7 @@
 // @match       *://*.donmai.us/counts/posts*
 // @match       *://*.donmai.us/profile
 // @run-at      document-end
+// @grant       none
 // ==/UserScript==
 
 const createElement = (tag, props = {}) => {

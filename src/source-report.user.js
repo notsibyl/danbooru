@@ -10,8 +10,8 @@
 // @require     https://raw.githubusercontent.com/notsibyl/danbooru/refs/heads/main/lib/echarts.pieonly.min.js
 // @match       *://*.donmai.us/users/*
 // @match       *://*.donmai.us/profile
-// @grant       GM_getResourceText
 // @run-at      document-end
+// @grant       none
 // ==/UserScript==
 
 const sourceType = [
@@ -65,7 +65,7 @@ const sourceType = [
   },
   {
     name: "Unknown",
-    search: '~source:"" ~source_request'
+    search: "~source:none ~source_request"
   },
   {
     name: "Artstation",

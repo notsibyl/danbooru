@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name        Fetch Commentary
 // @author      Sibyl
-// @version     0.4
+// @version     0.5
 // @icon        https://cdn.jsdelivr.net/gh/notsibyl/danbooru@main/danbooru.svg
 // @namespace   https://danbooru.donmai.us/forum_posts?search[creator_id]=817128&search[topic_id]=8502
 // @homepageURL https://github.com/notsibyl/danbooru
@@ -125,7 +125,11 @@ const FC = {
             }
           });
           console.log(resp.responseText);
-          new Function(resp.responseText)();
+          const scriptEl = document.createElement("script");
+          scriptEl.nonce = Danbooru.Utility.meta("csp-nonce");
+          scriptEl.textContent = resp.responseText;
+          document.head.appendChild(scriptEl);
+          scriptEl.remove();
         }
       } catch (e) {
         Danbooru.Notice.error("Fetching data failed.");

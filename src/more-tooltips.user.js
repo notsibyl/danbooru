@@ -635,9 +635,9 @@ const TagDiffView = (() => {
           this.TAG_REMOVED.add(tag);
         }
       }
-      if (TDV_SHOW_MORE_CHANGES.parent && (parent_changed || version === 1)) this.PARENT_HISTORY.push({ parent: parent_id, ..._detail });
-      if (TDV_SHOW_MORE_CHANGES.rating && (rating_changed || version === 1)) this.RATING_HISTORY.push({ rating, ..._detail });
-      if (TDV_SHOW_MORE_CHANGES.source && (source_changed || version === 1)) this.SOURCE_HISTORY.push({ source, ..._detail });
+      if (TDV_SHOW_MORE_CHANGES.parent && parent_changed) this.PARENT_HISTORY.push({ parent: parent_id, ..._detail });
+      if (TDV_SHOW_MORE_CHANGES.rating && rating_changed) this.RATING_HISTORY.push({ rating, ..._detail });
+      if (TDV_SHOW_MORE_CHANGES.source && source_changed) this.SOURCE_HISTORY.push({ source, ..._detail });
     }
   };
 

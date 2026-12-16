@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Tag Diff View
 // @author       Sibyl
-// @version      0.95
+// @version      0.96
 // @icon         https://cdn.jsdelivr.net/gh/notsibyl/danbooru@main/danbooru.svg
 // @namespace    https://danbooru.donmai.us/forum_posts?search[creator_id]=817128&search[topic_id]=8502
 // @homepageURL  https://github.com/notsibyl/danbooru
@@ -441,9 +441,9 @@ TDV.classifyVersionData = function () {
         this.TAG_REMOVED.add(tag);
       }
     }
-    if (TDV_SHOW_MORE_CHANGES.parent && (parent_changed || version === 1)) this.PARENT_HISTORY.push({ parent: parent_id, ..._detail });
-    if (TDV_SHOW_MORE_CHANGES.rating && (rating_changed || version === 1)) this.RATING_HISTORY.push({ rating, ..._detail });
-    if (TDV_SHOW_MORE_CHANGES.source && (source_changed || version === 1)) this.SOURCE_HISTORY.push({ source, ..._detail });
+    if (TDV_SHOW_MORE_CHANGES.parent && parent_changed) this.PARENT_HISTORY.push({ parent: parent_id, ..._detail });
+    if (TDV_SHOW_MORE_CHANGES.rating && rating_changed) this.RATING_HISTORY.push({ rating, ..._detail });
+    if (TDV_SHOW_MORE_CHANGES.source && source_changed) this.SOURCE_HISTORY.push({ source, ..._detail });
   }
 };
 

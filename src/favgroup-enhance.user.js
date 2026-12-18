@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Favorite Group Enhance
 // @author       Sibyl
-// @version      1.6
+// @version      1.7
 // @icon         https://cdn.jsdelivr.net/gh/notsibyl/danbooru@main/danbooru.svg
 // @namespace    https://danbooru.donmai.us/forum_posts?search[creator_id]=817128&search[topic_id]=8502
 // @homepageURL  https://github.com/notsibyl/danbooru
@@ -71,8 +71,10 @@ if (dataset.controller === "favorite-groups" && dataset.action === "edit") {
         if (showAbove) content.prepend(noticeSearchBar);
         else content.insertBefore(noticeSearchBar, document.getElementById("post-sections"));
       }
-      const favgroupBars = noticeSearchBar.querySelectorAll(".favgroup-navbar"),
-        addToAnchors = document.querySelectorAll(".add-to-favgroup");
+      addStyle(
+        ".favgroup-name{white-space:normal!important}.favgroup-removal{.favgroup-navbar:hover &{opacity:1}opacity:0;cursor:pointer;color:var(--button-danger-background-color);&:hover{color:var(--button-danger-hover-background-color)}}"
+      );
+      const favgroupBars = noticeSearchBar.querySelectorAll(".favgroup-navbar");
       const iconUri = document.querySelector("a#close-notice-link use").href.baseVal.split("#")[0];
       const postId = document.body.dataset.postId;
       const handleFavgroupBar = (bar, groupName, pathname) => {
@@ -82,13 +84,13 @@ if (dataset.controller === "favorite-groups" && dataset.action === "edit") {
           bar = createElement("li", { classList: "favgroup-navbar", dataset: { selected: false } });
           let nameEl = createElement("span", { classList: "favgroup-name" });
           let a = createElement("a", { href: pathname, textContent: "Favgroup: " + groupName });
-          nameEl.append(a, xEl);
+          nameEl.append(a, " ", xEl);
           bar.appendChild(nameEl);
           noticeSearchBar.appendChild(bar);
           if (noticeSearchBar.hidden) noticeSearchBar.hidden = false;
         } else {
           const nameEl = bar.querySelector(".favgroup-name");
-          nameEl.appendChild(xEl);
+          nameEl.append(" ", xEl);
           pathname = nameEl.children[0].pathname;
         }
         xEl.addEventListener("click", () => {
@@ -109,28 +111,23 @@ if (dataset.controller === "favorite-groups" && dataset.action === "edit") {
             });
         });
       };
-      if (addToAnchors.length) {
-        addStyle(
-          ".favgroup-name{white-space:normal!important}.favgroup-navbar:hover .favgroup-removal{opacity:1}.favgroup-removal{opacity:0;color:var(--button-danger-background-color);position:absolute;transform:translate(50%,-5%);cursor:pointer}.favgroup-removal:hover{color:var(--button-danger-hover-background-color)}"
-        );
-        const origOpen = window.XMLHttpRequest.prototype.open;
-        window.XMLHttpRequest.prototype.open = function (method, url) {
-          if (method === "PUT") {
-            let groupId = url.match(/\/favorite_groups\/(\d+)\/add_post\.js/)?.[1];
-            if (groupId)
-              this.addEventListener("readystatechange", function () {
-                if (this.readyState !== XMLHttpRequest.DONE) return;
-                const groupName = this.response.match(/"Added post to favorite group (.+?)"/)?.[1];
-                if (groupName) {
-                  const favgroupBars = noticeSearchBar.querySelectorAll(".favgroup-navbar");
-                  const isShown = Array.from(favgroupBars).some(bar => bar.querySelector(".favgroup-name>a:first-of-type").pathname.split("/")[2] === groupId);
-                  if (!isShown) handleFavgroupBar(null, decodeHtml(groupName), `/favorite_groups/${groupId}`);
-                }
-              });
-          }
-          return origOpen.apply(this, [].slice.call(arguments));
-        };
-      } else return;
+      const origOpen = window.XMLHttpRequest.prototype.open;
+      window.XMLHttpRequest.prototype.open = function (method, url) {
+        if (method === "PUT") {
+          let groupId = url.match(/\/favorite_groups\/(\d+)\/add_post\.js/)?.[1];
+          if (groupId)
+            this.addEventListener("readystatechange", function () {
+              if (this.readyState !== XMLHttpRequest.DONE) return;
+              const groupName = this.response.match(/"Added post to favorite group (.+?)"/)?.[1];
+              if (groupName) {
+                const favgroupBars = noticeSearchBar.querySelectorAll(".favgroup-navbar");
+                const isShown = Array.from(favgroupBars).some(bar => bar.querySelector(".favgroup-name>a:first-of-type").pathname.split("/")[2] === groupId);
+                if (!isShown) handleFavgroupBar(null, decodeHtml(groupName), `/favorite_groups/${groupId}`);
+              }
+            });
+        }
+        return origOpen.apply(this, [].slice.call(arguments));
+      };
       if (favgroupBars.length) favgroupBars.forEach(bar => handleFavgroupBar(bar));
     }
   });
